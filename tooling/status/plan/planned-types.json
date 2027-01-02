@@ -1,7 +1,7 @@
 {
  "id": "planned-types",
  "title": "Planned diagram types",
- "summary": "Diagram types and standards that SBN does not have a profile for yet. All are in scope and none has been built. Each is given a release when the owner chooses, and sits in the gallery group it will join. Whether an existing profile already covers one has not been checked against that profile's rules unless its note says so.",
+ "summary": "Diagram types and standards that SBN does not have a profile for yet. All are in scope and none has been built. Each is given a release when the owner chooses; four have one, and sits in the gallery group it will join. Whether an existing profile already covers one has not been checked against that profile's rules unless its note says so.",
  "items": [
   {
    "id": "planned-uml-component-diagram",
@@ -938,6 +938,78 @@
     "on": "2027-01-01"
    },
    "family": "Charts"
+  },
+  {
+   "id": "planned-page-map",
+   "label": "Page and memory map",
+   "group": "soft",
+   "milestone": "1.1.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "A whole page or block of memory as one column, to scale: regions, free space, the direction of growth, and arrows from a slot to what it points to. Checks for overlaps, gaps and a wrong total.",
+   "source": "Requested by an AI that documents a software project with SBN; releases chosen by the owner, 2027-01-02.",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-02"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-linked-layouts",
+   "label": "Linked record layouts",
+   "group": "soft",
+   "milestone": "1.1.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Several small layouts with arrows from a field to the record it points to. May become an addition to packet.layout@1, which does not draw connections today; to be decided when it is designed.",
+   "source": "Requested by an AI that documents a software project with SBN; releases chosen by the owner, 2027-01-02.",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-02"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-numbered-fields",
+   "label": "Numbered message fields",
+   "group": "soft",
+   "milestone": "1.1.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Messages in which each value comes with its number and length, so that no position is fixed. A bar shows the size of each field.",
+   "source": "Requested by an AI that documents a software project with SBN; releases chosen by the owner, 2027-01-02.",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-02"
+   },
+   "family": "Software and modelling"
+  },
+  {
+   "id": "planned-layout-comparison",
+   "label": "Layout comparison",
+   "group": "soft",
+   "milestone": "1.1.0",
+   "complexity": "complex",
+   "state": "unjudged",
+   "note": "Two record layouts at the same scale, with marks for what is the same, what differs and what is on one side only. Not by colour alone. Follows the byte positions of packet.layout@1.",
+   "source": "Requested by an AI that documents a software project with SBN; releases chosen by the owner, 2027-01-02.",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-02"
+   },
+   "family": "Software and modelling"
   }
  ]
 }

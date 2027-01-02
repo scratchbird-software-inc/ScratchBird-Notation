@@ -1,1 +1,1 @@
-{"name":"@sbn/model","version":"0.0.0","private":true,"type":"module","description":"Normalized new SBN model records and reference helpers","exports":{".":{"types":"./src/index.d.ts","import":"./src/index.js"}},"files":["src"],"license":"GPL-2.0-or-later"}
+{"name":"@sbn/model","version":"1.0.0","private":true,"type":"module","description":"Normalized new SBN model records and reference helpers","exports":{".":{"types":"./src/index.d.ts","import":"./src/index.js"}},"files":["src","LICENSE","LICENSE-README.txt"],"license":"GPL-2.0-or-later"}

@@ -84,10 +84,19 @@ export function evidenceFor(item, files, results, fresh) {
     return { specified, built, tests: type ? Object.keys(TYPE_TESTS).length : suites.length, tested: built === 'yes' && passed ? (fresh ? 'yes' : 'stale') : 'no' };
 }
 
+/** The requirements of the standard, each with the gate it belongs to, how far it is proven and the tests that prove it. */
+export const loadRequirements = (root = ROOT) => readJson(join(root, 'standard/utilities/contracts/requirements.json')).requirements;
+
 /** A gate has passed only when what it names was run on these sources and passed. Anything else is "no result". */
-export function gateResult(gate, results, fresh, languages) {
+export function gateResult(gate, results, fresh, languages, requirements = []) {
     if (!results || !fresh) return 'none';
     if (gate.id in results.commands) return results.commands[gate.id] === 'passed' ? 'passed' : 'failed';
+    // A gate the standard has requirements for passes only when each of them is proven, by tests that all passed. One that is not proven leaves it with no result.
+    const mine = requirements.filter(r => r.gate === gate.id);
+    if (mine.length) {
+        const ran = [...new Set(mine.flatMap(r => r.product_evidence.map(e => e.split('::')[0])))].map(file => results.files[file]);
+        return ran.some(r => r?.failed) ? 'failed' : mine.every(r => r.implementation_state === 'proven' && r.product_evidence.length) && ran.every(r => r?.passed > 0) ? 'passed' : 'none';
+    }
     if (!gate.proof?.length) return 'none';
     if (gate.id === 'g-translations' && !translationsComplete(languages)) return 'failed';
     const ran = gate.proof.map(file => results.files[file]);
@@ -95,9 +104,9 @@ export function gateResult(gate, results, fresh, languages) {
 }
 
 export function figures(register, root = ROOT) {
-    const files = repositoryFiles(root), results = loadResults(root), fresh = !!results && results.sources === fingerprint(root), languages = translations(root);
+    const files = repositoryFiles(root), results = loadResults(root), fresh = !!results && results.sources === fingerprint(root), languages = translations(root), requirements = loadRequirements(root);
     const evidence = Object.fromEntries(register.areas.flatMap(a => a.items).map(item => [item.id, evidenceFor(item, files, results, fresh)]));
-    const gates = Object.fromEntries(register.gates.map(g => [g.id, gateResult(g, results, fresh, languages)]));
+    const gates = Object.fromEntries(register.gates.map(g => [g.id, gateResult(g, results, fresh, languages, requirements)]));
     const order = register.settings.milestones.map(m => m.id), rows = summarise(register);
     const measures = rows.map(row => {
         const items = register.areas.flatMap(a => a.items).filter(i => i.accepted && i.milestone === row.release), count = test => items.filter(i => test(evidence[i.id])).length;
@@ -109,7 +118,7 @@ export function figures(register, root = ROOT) {
             gates: mandatory.length, gatesPassed: mandatory.filter(g => gates[g.id] === 'passed').length, gatesFailed: mandatory.filter(g => gates[g.id] === 'failed').length
         };
     });
-    return { rows, measures, evidence, gates, languages, results: results && { fresh, suites: results.suites }, types: fresh ? results.types : {} };
+    return { rows, measures, evidence, gates, requirements: requirements.map(r => ({ id: r.id, gate: r.gate, title: r.title, state: r.implementation_state, gap: r.gap ?? '' })), languages, results: results && { fresh, suites: results.suites }, types: fresh ? results.types : {} };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

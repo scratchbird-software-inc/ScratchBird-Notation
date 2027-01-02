@@ -111,6 +111,13 @@ test('the five measures are separate: building and testing never raise acceptanc
     assert.equal(gateResult({ id: 'g-unit' }, ran(1, 0), false), 'none');
     assert.equal(gateResult({ id: 'g-wiki' }, ran(1, 0), true), 'failed');
     assert.equal(gateResult({ id: 'g-other' }, ran(1, 0), true), 'none', 'a gate nothing proves has no result');
+    // A gate with requirements of the standard: every one must be proven, by tests that ran and passed.
+    const need = (implementation_state, file) => ({ gate: 'g-viewer', implementation_state, product_evidence: file ? [`${file}::a test`] : [] }), outcome = (...list) => gateResult({ id: 'g-viewer', proof: ['good'] }, { commands: {}, files: { good: { passed: 2, failed: 0 }, bad: { passed: 1, failed: 1 } } }, true, undefined, list);
+    assert.equal(outcome(need('proven', 'good')), 'passed');
+    assert.equal(outcome(need('proven', 'good'), need('partly proven', 'good')), 'none');
+    assert.equal(outcome(need('proven', 'good'), need('not proven')), 'none');
+    assert.equal(outcome(need('proven', 'good'), need('proven', 'not-run')), 'none');
+    assert.equal(outcome(need('proven', 'good'), need('proven', 'bad')), 'failed');
 });
 
 test('a run that stopped early, or whose count does not add up, is refused; a type step needs its own passing test', () => {
@@ -175,7 +182,8 @@ test('every supported type is in its gallery group, every planned type is in a g
     assert.equal(known.filter(g => g.status === 'gallery').length, 15);
     assert.deepEqual(known.filter(g => g.status === 'planned').map(g => g.id), ['risk', 'science', 'control']);
     const planned = register.areas.find(a => a.id === 'planned-types').items;
-    assert.ok(planned.length > 40 && planned.every(i => ids.has(i.group) && i.accepted && i.milestone === 'unscheduled'));
+    assert.ok(planned.length > 40 && planned.every(i => ids.has(i.group) && i.accepted));
+    assert.deepEqual(planned.filter(i => i.milestone !== 'unscheduled').map(i => [i.id, i.milestone]), ['page-map', 'linked-layouts', 'numbered-fields', 'layout-comparison'].map(id => ['planned-' + id, '1.1.0']), 'the types the owner has chosen a release for');
     const html = report();
     for (const item of planned) assert.ok(html.includes(item.label.replace(/&/g, '&amp;')), item.label);
     for (const g of known) assert.ok(html.includes(`id="group-${g.id}"`) || !register.areas.flatMap(a => a.items).some(i => i.group === g.id), g.id);

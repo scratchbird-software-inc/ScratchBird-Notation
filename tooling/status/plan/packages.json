@@ -121,7 +121,8 @@
     "tooling/workspace/sbn-distribution.mjs",
     "tooling/website/package-modular.py",
     "project/tests/sbn/distribution/*",
-    "project/tests/sbn/browser/{bundler-runtime,modular,modular-loader,standalone}.browser.mjs"
+    "project/tests/sbn/browser/{bundler-runtime,modular,modular-loader,standalone}.browser.mjs",
+    "project/tests/sbn/browser/requirements-shared.browser.mjs"
    ]
   },
   {

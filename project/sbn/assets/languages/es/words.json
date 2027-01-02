@@ -1,0 +1,17 @@
+{
+ "budget-exceeded": "límite superado",
+ "cancelled": "cancelado",
+ "decode": "lectura",
+ "error": "error",
+ "incomplete": "incompleto",
+ "info": "información",
+ "invalid": "no válido",
+ "publication": "publicación",
+ "review": "revisión",
+ "semantic": "significado",
+ "stale": "desactualizado",
+ "structural": "estructura",
+ "unsupported": "no compatible",
+ "valid": "válido",
+ "warning": "advertencia"
+}

@@ -64,3 +64,13 @@ The requirement register defines acceptance scenarios for each utility and share
 Source round trips preserve comments, quotes, note paragraphs, LF table rows, skipped/null cells and sparse defaults. Layout snapshots assert geometry/labels/roles within declared tolerance with pinned fonts; they do not require byte-identical browser SVG across all environments. Full-text, keyboard and assistive-technology checks accompany visual checks. Canvas, if added, must preserve these contracts; drawn canvas objects are not inherently semantic accessible objects. [MDN canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas).
 
 The release gates are: core model/language contract; standalone verifier; native viewer; native progressive designer; all retained profiles; multi-view/live data/publication; measured size/performance; complete offline distribution and embedding. Each gate publishes exact versions, failures, capability exclusions and evidence. New tests/builds and browser profiles belong in the SBN workarea. This specification task checks contract consistency; it does not claim those product release gates have passed.
+
+[The requirement register](contracts/requirements.json) names the gate each requirement belongs to, and says how far it is proven:
+
+| `implementation_state` | Meaning |
+|---|---|
+| `proven` | Every claim of the scenario and of the expected result has a test that fails when the claim is broken. `product_evidence` names those tests |
+| `partly proven` | Some claims have such a test. `gap` says what is missing |
+| `not proven` | No test proves it, or the tools do not do it yet. `gap` says which |
+
+A gate of the standard passes only when every requirement in it is `proven` and the last full run of its tests passed. The [status report](../../tooling/status/README.md) works that out and lists each gap; `node tooling/status/check.mjs` refuses evidence that names a test that does not exist.

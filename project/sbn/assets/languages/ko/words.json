@@ -1,0 +1,17 @@
+{
+ "budget-exceeded": "한도 초과",
+ "cancelled": "취소됨",
+ "decode": "읽기",
+ "error": "오류",
+ "incomplete": "불완전함",
+ "info": "정보",
+ "invalid": "유효하지 않음",
+ "publication": "출판",
+ "review": "검토",
+ "semantic": "의미",
+ "stale": "오래된 결과",
+ "structural": "구조",
+ "unsupported": "지원되지 않음",
+ "valid": "유효함",
+ "warning": "경고"
+}

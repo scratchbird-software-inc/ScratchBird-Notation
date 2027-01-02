@@ -30,7 +30,8 @@
     "standard/language/examples/**",
     "project/sbn/packages/{language,model}/**",
     "project/tests/sbn/language/*",
-    "project/tests/sbn/verification/{decoded-sources,file-family,ids-and-bindings,expression}.test.mjs"
+    "project/tests/sbn/verification/{decoded-sources,file-family,ids-and-bindings,expression}.test.mjs",
+    "project/tests/sbn/verification/requirements-verifier.test.mjs"
    ]
   },
   {
@@ -287,7 +288,8 @@
     "project/tests/sbn/verification/{workarea-modes,view-surfaces,named-selections}.test.mjs",
     "project/tests/sbn/browser/{view-layouts,view-surfaces}.browser.mjs",
     "project/tests/sbn/browser/publication-boundaries*",
-    "project/tests/sbn/runtime/{provider,publication,live-history}.test.mjs"
+    "project/tests/sbn/runtime/{provider,publication,live-history}.test.mjs",
+    "project/tests/sbn/browser/requirements-viewer.browser.mjs"
    ]
   }
  ]

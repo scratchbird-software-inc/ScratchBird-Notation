@@ -1,0 +1,17 @@
+{
+ "budget-exceeded": "超出限制",
+ "cancelled": "已取消",
+ "decode": "解码",
+ "error": "错误",
+ "incomplete": "不完整",
+ "info": "信息",
+ "invalid": "无效",
+ "publication": "出版",
+ "review": "评审",
+ "semantic": "语义",
+ "stale": "已过时",
+ "structural": "结构",
+ "unsupported": "不支持",
+ "valid": "有效",
+ "warning": "警告"
+}

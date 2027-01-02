@@ -27,7 +27,9 @@
     "project/sbn/packages/{viewer,standalone}/**",
     "project/tests/sbn/browser/{standalone,ux-viewer,viewer-verification,diagram-only,drawers,live-source}.browser.mjs",
     "project/tests/sbn/browser/{standalone-viewport,live-save-wait}.test.mjs",
-    "project/tests/sbn/verification/{gantt-session,group-toggle}.test.mjs"
+    "project/tests/sbn/verification/{gantt-session,group-toggle}.test.mjs",
+    "project/tests/sbn/browser/requirements-viewer.browser.mjs",
+    "project/tests/sbn/runtime/requirements-viewer.test.mjs"
    ]
   },
   {
@@ -53,7 +55,9 @@
     "standard/utilities/03-visual-designer.md",
     "project/sbn/packages/designer/**",
     "project/tests/sbn/browser/{designer-menus,ux-designer,new-diagram,palette-shapes,resize-elements,relation-menu,standard-dialogs,panel-resize,floating-settings,modern-ui,sbn-types,properties}.browser.mjs",
-    "project/tests/sbn/browser/designer-clipboard.test.mjs"
+    "project/tests/sbn/browser/designer-clipboard.test.mjs",
+    "project/tests/sbn/browser/requirements-designer.browser.mjs",
+    "project/tests/sbn/runtime/requirements-designer.test.mjs"
    ]
   },
   {
@@ -81,7 +85,9 @@
     "project/tests/sbn/browser/api-helpers.browser.mjs",
     "project/tests/sbn/browser/{matrix,timeline,map,panel}-diagnostics.browser.mjs",
     "project/tests/sbn/verification/verification.test.mjs",
-    "project/tests/sbn/verification/{matrix,timeline,map,panel,table}-diagnostics.test.mjs"
+    "project/tests/sbn/verification/{matrix,timeline,map,panel,table}-diagnostics.test.mjs",
+    "project/tests/sbn/verification/requirements-verifier.test.mjs",
+    "project/tests/sbn/browser/requirements-shared.browser.mjs"
    ]
   },
   {
@@ -118,7 +124,7 @@
    "milestone": "1.1.0",
    "complexity": "major",
    "state": "missing",
-   "note": "Which formats and sizes is still to be agreed.",
+   "note": "Which formats and sizes is still to be agreed. Asked for again on 2027-01-02: SVG for use in builds, without a browser. How much of the drawing needs a browser has not been checked.",
    "source": "owner direction 2027-01-01",
    "gates": [
     "g-cli-determinism",
@@ -140,7 +146,7 @@
    "milestone": "1.1.0",
    "complexity": "major",
    "state": "missing",
-   "note": "Same bytes as the single form for the same input.",
+   "note": "Same bytes as the single form for the same input. Asked for again on 2027-01-02: SVG for use in builds, without a browser. How much of the drawing needs a browser has not been checked.",
    "source": "owner direction 2027-01-01",
    "gates": [
     "g-cli-determinism",

@@ -107,6 +107,20 @@ test('a right-to-left interface mirrors the chrome but not the diagram or the so
     assert.deepEqual(directions, {stage: 'ltr', source: 'ltr', chrome: 'rtl'});
 });
 
+test('the verifier says the result, its level and the kind of each message in the language of the interface', async () => {
+    const words = JSON.parse(readFileSync(join(root, 'project/sbn/assets/languages/fr/words.json'), 'utf8')), shell = JSON.parse(readFileSync(join(root, 'project/sbn/assets/languages/fr/shell.json'), 'utf8'));
+    await fresh();
+    await open(tool('verify', 'fr'));
+    const status = outcome => shell['shell.status.verification'].replace('{outcome}', words[outcome]);
+    await page.waitForFunction(text => document.querySelector('.app-status')?.textContent.includes(text), status('valid'), {timeout: 20000});
+    const level = page.getByLabel(shell['shell.level.label'], {exact: true});
+    assert.deepEqual(await level.locator('option').allTextContents(), ['decode', 'structural', 'semantic', 'review', 'publication'].map(key => words[key]));
+    assert.equal(await level.inputValue(), 'semantic', 'the value the verifier gets is not translated');
+    const report = await page.locator('.app-report').innerText();
+    assert.ok(report.includes(words.valid) && report.includes(words.semantic), report);
+    assert.ok(!/\b(valid|semantic)\b/.test(report), 'no English word is left: ' + report);
+});
+
 // The website's own page text (keys c.* and gallery.*), in every language the manifest says carries it. English stays the fallback.
 const pageText = locale => JSON.parse(readFileSync(join(root, 'project/sbn/assets/languages', locale, 'content.json'), 'utf8'));
 for (const locale of JSON.parse(readFileSync(join(root, 'project/sbn/assets/languages/manifest.json'), 'utf8')).languages.filter(entry => entry.content).map(entry => entry.locale)) {

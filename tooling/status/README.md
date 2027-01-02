@@ -15,6 +15,7 @@ The plan for the three releases (1.0.0, 1.1.0, 1.2.0) and for patches, and the g
 | `report.mjs` | Makes the report before a push (`bash tooling/run.sh status:report`) |
 | `reporter.mjs`, `collect.mjs` | Record every test of a run, and refuse a run that did not finish |
 | `counts.mjs` | The counts the documents state, each from the list that owns it (`--write` fills them in, `--check` refuses an old or a hand-typed one) |
+| `old-names.mjs` | Finds the project's old name and local paths in any file (`node tooling/status/old-names.mjs`); two tests run it |
 | `figures.mjs` | Everything the page counts, in one place (`node tooling/status/figures.mjs`) |
 | `check.mjs` | Checks the register against the code and adds it up (`node tooling/status/check.mjs --summary`); it runs as part of `check` |
 
@@ -31,6 +32,8 @@ Run `bash tooling/run.sh status:report`. It checks, builds the website, runs the
 | Automated test coverage | It is implemented, and every test file linked to it passed in a run recorded for these sources |
 | Acceptance coverage | The owner reviewed it and accepted it: the state is Working. This is the rule the report began with, unchanged, and nothing automatic raises it |
 | Release readiness | Mandatory gates with a recorded pass. No result is not a pass |
+
+A gate is passed in one of three ways. A command gate has the result of its command. A gate with a `proof` list has the result of those test files. A gate of the standard has neither: its requirements are in `standard/utilities/contracts/requirements.json`, and it passes only when each of them is proven by a named test that passed. Before a requirement is marked `proven`, somebody reads the test and checks that it would fail if the requirement were broken; the name of a test proves nothing.
 
 ## What belongs to an item
 

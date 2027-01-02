@@ -1,0 +1,17 @@
+{
+ "budget-exceeded": "gränsen överskriden",
+ "cancelled": "avbrutet",
+ "decode": "avkodning",
+ "error": "fel",
+ "incomplete": "ofullständigt",
+ "info": "information",
+ "invalid": "ogiltigt",
+ "publication": "publicering",
+ "review": "granskning",
+ "semantic": "betydelse",
+ "stale": "inaktuellt",
+ "structural": "struktur",
+ "unsupported": "stöds inte",
+ "valid": "giltigt",
+ "warning": "varning"
+}
