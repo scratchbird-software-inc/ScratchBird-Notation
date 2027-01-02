@@ -326,10 +326,10 @@ test('standalone extent grows and shrinks with the view and rejects a second vie
         assert.ok(shrunk.camera.bounds.width / shrunk.camera.zoom <= shrunk.bounds.width + .01);
         await source(page).fill(basic + 'erd Forbidden\n    Hidden\n');
         await page.getByRole('textbox',{name:'SBN source',exact:true}).press('Control+Enter');
-        await page.locator('.app-status.app-error').waitFor();
+        // The text is checked again shortly after the key is pressed, and says Working… meanwhile: wait for the message itself.
+        await page.locator('.app-status.app-error').filter({hasText: /standalone workarea can contain only one view or document/}).waitFor();
         assert.equal(await page.locator('.sbn-viewer-stage [aria-label="Hidden"]').count(), 0);
         assert.equal(await page.getByLabel('Current view', {exact:true}).locator('option').count(), 1);
-        assert.match(await page.locator('.app-status').innerText(), /standalone workarea can contain only one view or document/);
     } finally {await s.close();}
 });
 
