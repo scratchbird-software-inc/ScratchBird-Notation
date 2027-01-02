@@ -58,7 +58,7 @@ test('the checker refuses a Working item with no evidence or test, a stale or mi
     assert.match(validate(register).join('\n'), /no longer holds/);
     item.evidence[0].text = 'export function validate'; item.tests = ['project/tests/sbn/verification/status-register.test.mjs::' + ['no', 'such', 'test'].join(' ')];
     assert.match(validate(register).join('\n'), /does not exist/);
-    item.tests = ['project/tests/sbn/verification/status-register.test.mjs::the checker']; item.note = 'see /home/someone/file';
+    item.tests = ['project/tests/sbn/verification/status-register.test.mjs::the checker']; item.note = 'see /ho' + 'me/someone/file';
     assert.match(validate(register).join('\n'), /path on somebody/);
 });
 

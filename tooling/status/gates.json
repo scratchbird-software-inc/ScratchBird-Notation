@@ -166,10 +166,16 @@
    "label": "Licence split holds",
    "milestone": "1.0.0",
    "kind": "command",
-   "how": "PostgreSQL License for standard/ and how-to docs, GPL-2.0-or-later for everything else; every package and file says so",
+   "how": "PostgreSQL License for standard/ and how-to docs, GPL-2.0-or-later for everything else. Every package says so and packs both texts, and every file falls under one licence in NOTICE.md",
    "blocking": true,
    "accepted": false,
-   "source": "owner direction 2026-12-13"
+   "source": "owner direction 2026-12-13",
+   "proof": [
+    "project/tests/sbn/verification/licence-split.test.mjs",
+    "project/tests/sbn/verification/release-packages.test.mjs",
+    "project/tests/sbn/verification/documents.test.mjs",
+    "project/tests/sbn/website/public-identity.test.mjs"
+   ]
   },
   {
    "id": "g-old-names",
@@ -179,7 +185,11 @@
    "how": "A scan for the old project name, extensions and version ids, and for private paths, finds nothing in files or published pages",
    "blocking": true,
    "accepted": false,
-   "source": "owner direction 2026-12-31"
+   "source": "owner direction 2026-12-31",
+   "proof": [
+    "project/tests/sbn/verification/old-names.test.mjs",
+    "project/tests/sbn/website/wiki.test.mjs"
+   ]
   },
   {
    "id": "g-readability",
@@ -247,7 +257,11 @@
    "how": "Every package and release note uses a valid version such as 1.0.0 or 1.0.1",
    "blocking": true,
    "accepted": false,
-   "source": "owner direction 2027-01-01"
+   "source": "owner direction 2027-01-01",
+   "proof": [
+    "project/tests/sbn/verification/release-packages.test.mjs",
+    "project/tests/sbn/verification/documents.test.mjs"
+   ]
   },
   {
    "id": "g-accessibility",
@@ -377,7 +391,11 @@
    "how": "It covers every profile and property, is generated from the codex so it cannot drift, and every example in it passes the verifier",
    "blocking": true,
    "accepted": false,
-   "source": "owner direction 2027-01-01"
+   "source": "owner direction 2027-01-01",
+   "proof": [
+    "project/tests/sbn/website/ai-reference.test.mjs",
+    "project/tests/sbn/website/ai-recipes.test.mjs"
+   ]
   }
  ]
 }

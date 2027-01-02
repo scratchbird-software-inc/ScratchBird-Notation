@@ -143,7 +143,8 @@
     "docs/SBN/DESIGN-CRITERIA.md",
     "website/license/index.html",
     "project/sbn/NOTICE.md",
-    "project/tests/sbn/website/public-identity.test.mjs"
+    "project/tests/sbn/website/public-identity.test.mjs",
+    "project/tests/sbn/verification/licence-split.test.mjs"
    ]
   },
   {

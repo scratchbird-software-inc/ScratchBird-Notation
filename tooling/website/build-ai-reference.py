@@ -41,6 +41,7 @@ def build():
         'asset_record': ['id', 'name'],
         'template_record': ['id', 'name', 'role', 'settings', 'fragment'],
         'publication': ['id', 'name', 'defaults'],
+        'selection_rule': ['id', 'name'],
         'endpoint': ['definition', 'member', 'appearance', 'pending_name'],
     }.items():
         for field in fields:
@@ -183,7 +184,7 @@ def build():
 
     parts = [(ROOT / 'tooling/website/content/ai-authoring.txt').read_text().rstrip()]
     parts.append('PROPERTY TYPES\nReference notation, NOT SBN: {key:Type;...} is a record; list<T> uses item statements. ! marks required fields; others optional. =value is an omission default. | means alternatives; *:T permits custom keys. ANY is arbitrary JSON expressed with SBN item/record syntax; value is a different typed-state record. Unlisted keys are forbidden. BASE+{fields} inherits BASE and overrides listed types; required flags are cumulative. Conditions use JSON Schema predicates with $type naming a type below. PROFILE-ID/ELEMENT-ROLE/RELATION-ROLE mean exactly the registered names in this document. Text limit is 1,000,000 characters unless tighter. References use Name or "file.sbnd"::Name, never normalized file/id records. Omit generated IDs and declaration-supplied name/role/mode/format/target/containment. Do not copy reference braces, commas or type labels into SBN.')
-    owners = {'element/relation with': 'definition', 'use with': 'appearance', 'view with': 'view_definition', 'workarea with': 'workarea', 'document with': 'document', 'publication with': 'publication', 'data with': 'data_record', 'source with': 'source_record', 'asset with': 'asset_record', 'template with': 'template_record', 'endpoint with': 'endpoint'}
+    owners = {'element/relation with': 'definition', 'use with': 'appearance', 'view with': 'view_definition', 'workarea with': 'workarea', 'document with': 'document', 'publication with': 'publication', 'data with': 'data_record', 'source with': 'source_record', 'asset with': 'asset_record', 'template with': 'template_record', 'endpoint with': 'endpoint', 'selection with': 'selection_rule'}
     parts.append('\n'.join(label + ': ' + typeref(name) for label, name in owners.items()))
 
     # Group repeated role schemas, while preserving exact membership.
@@ -246,7 +247,7 @@ def build():
         constraints = ','.join(rule(t) for t in profile['profile_rules'])
         defaults = {path: d['value'] for path, d in profile['defaults'].items() if d.get('kind') == 'literal'}
         rows.append(name + ' ' + profile['projection'] + ' ' + elements + ' ' + connectors + ' ' + typeref(profile['projection_schema']) + (' defaults=' + compact(defaults) if defaults else '') + ' ' + constraints)
-    parts.append('PROFILES\nExactly 220 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.')
+    parts.append(f'PROFILES\nExactly {len(profiles)} registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.')
     parts.extend(rows)
     def compact_sets(entries):
         output = []

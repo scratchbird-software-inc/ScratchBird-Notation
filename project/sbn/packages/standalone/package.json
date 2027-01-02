@@ -1,6 +1,6 @@
 {
   "name": "@sbn/standalone",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -22,7 +22,9 @@
     }
   },
   "files": [
-    "src"
+    "src",
+    "LICENSE",
+    "LICENSE-README.txt"
   ],
   "sideEffects": true,
   "license": "GPL-2.0-or-later"

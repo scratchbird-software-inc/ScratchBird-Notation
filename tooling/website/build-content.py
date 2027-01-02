@@ -1398,7 +1398,9 @@ def _pack(name, text, size, kind, audience, needs, actions, licence=None):
     facts = [('Version', _VERSION_TEXT), ('File type', kind), ('Size', size), ('For', audience), ('Licence', licence or _LICENCE_TOOLS), ('Needs', needs)]
     # A size is a number read from the file, not text to translate; the button that carries it is keyed with {size} in its place.
     number = re.compile(r'\d[\d.]* (?:MB|KB|bytes)')
-    cell = lambda k, v: f'<dd data-sbn-no-i18n>{v}</dd>' if k == 'Size' and number.fullmatch(v) else f'<dd>{v}</dd>'
+    # The version is such a number too: its text is keyed with {version} in its place.
+    release = esc(json.dumps({'version': _PACKAGE_VERSION}))
+    cell = lambda k, v: f'<dd data-sbn-no-i18n>{v}</dd>' if k == 'Size' and number.fullmatch(v) else f'<dd data-sbn-params="{release}">{v}</dd>' if k == 'Version' else f'<dd>{v}</dd>'
     found = number.search(actions)
     holder = f' data-sbn-params="{esc(json.dumps({"size": found.group(0)}))}"' if found else ''
     return (f'<article class="pg-pack"><h3>{name}</h3><p>{text}</p><dl class="pg-meta">' + ''.join(f'<div><dt>{k}</dt>{cell(k, v)}</div>' for k, v in facts) + f'</dl><p class="pg-pack-actions"{holder}>{actions}</p></article>')

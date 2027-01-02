@@ -14,6 +14,6 @@
     {"id": "rendering", "part": "Rendering specification", "path": "presentation/rendering-foundations.md", "version": "none of its own yet", "state": "Draft for review", "note": "How every diagram is drawn. Each chapter is checked against the reference viewer and lists its open points."},
     {"id": "conformance", "part": "Conformance set", "path": "conformance/README.md", "version": "sbn-conformance-cases-1", "state": "Draft for review", "note": "It follows the rendering specification: when a rule changes, its cases change. Write down which commit you tested against."},
     {"id": "api", "part": "Utility APIs", "path": "utilities/README.md", "version": "1.0", "state": "Mixed", "note": "Each name of the browser API is marked `@stable`, `@experimental` or `@internal`. Use only the stable ones if you cannot follow every release."},
-    {"id": "libraries", "part": "Reference implementation libraries", "path": "../project/sbn/README.md", "version": "0.0.0", "state": "Pre-release", "note": "They are not in any package registry yet."}
+    {"id": "libraries", "part": "Reference implementation libraries", "path": "../project/sbn/README.md", "version": "1.0.0", "state": "Pre-release", "note": "The coming release. It is not released yet, and the packages are not in any registry."}
   ]
 }

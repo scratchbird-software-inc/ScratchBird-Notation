@@ -167,7 +167,7 @@
   },
   {
    "id": "npm-not-packed",
-   "title": "The packages have not been packed or given a release version",
+   "title": "The packages have not been installed from their packed files",
    "kind": "gap",
    "items": [
     "pkg-bundles",
@@ -176,7 +176,7 @@
    "opened": "2027-01-01",
    "state": "open",
    "source": "project/sbn/packages",
-   "note": "All are private at version 0.0.0."
+   "note": "They have a release version and pack with their licences, in a test. They are still private, and they import each other by folder path, so one does not install by itself."
   },
   {
    "id": "old-name-scan",
@@ -186,9 +186,13 @@
     "q-old-names"
    ],
    "opened": "2027-01-01",
-   "state": "open",
+   "state": "closed",
    "source": "tooling/status/gates.json",
-   "note": "The gate exists and nothing runs it."
+   "note": "The gate exists and nothing runs it.",
+   "closed": {
+    "on": "2027-01-02",
+    "how": "tooling/status/old-names.mjs reads every file of the repository and the website, and the wiki test reads every page of the wiki; nothing was found"
+   }
   },
   {
    "id": "github-2",
