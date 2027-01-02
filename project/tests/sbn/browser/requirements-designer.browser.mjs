@@ -177,18 +177,21 @@ test('DS10: an update that arrives during a drag stays, and the old movement is 
     assert.match(await fixture.locator('.sbn-viewer-status').innerText(), /changed/i);
 });
 
-test('DS10: text that is being composed survives a data update in the name box, the draft editor and the source pane', async t => {
+test('DS10: text that is being composed survives a data update that arrives before it is saved, in the name box, the draft editor and the source pane', async t => {
     const {page, context, fixture, source, select} = await session(t, 'erd Sales\n    Customer\n    Order\n'), cdp = await context.newCDPSession(page);
+    const line = box => box.evaluate(node => {const before = node.value.slice(0, node.selectionStart).split('\n').at(-1); return before + node.value.slice(node.selectionStart).split('\n')[0];});
     const compose = async (box, during) => {
         await box.evaluate(node => {fx.composing = []; for (const kind of ['compositionstart', 'compositionend']) node.addEventListener(kind, () => fx.composing.push(kind));});
+        // The editors save after a short pause, also in mid-word (issue half-word-saved). Hold that back, so the update comes first on a slow computer too.
+        await page.evaluate(() => {const set = window.setTimeout; fx.release = () => {window.setTimeout = set;}; window.setTimeout = (run, delay, ...values) => set(run, delay >= 100 ? delay + 60000 : delay, ...values);});
         await cdp.send('Input.imeSetComposition', {text: 'にほ', selectionStart: 2, selectionEnd: 2});
         assert.deepEqual(await page.evaluate(() => fx.composing), ['compositionstart']);
         assert.equal(await page.evaluate(line => fx.update(line), during), 0);
         assert.equal(await box.evaluate(node => node === document.activeElement), true, 'the editor keeps the focus');
         assert.deepEqual(await page.evaluate(() => fx.composing), ['compositionstart'], 'the composition goes on');
-        assert.match(await box.inputValue(), /にほ$/);
-        await cdp.send('Input.insertText', {text: '日本'});
-        assert.match(await box.inputValue(), /日本$/); assert.doesNotMatch(await box.inputValue(), /にほ/);
+        assert.match(await line(box), /にほ$/);
+        await page.evaluate(() => fx.release()); await cdp.send('Input.insertText', {text: '日本'});
+        assert.match(await line(box), /日本$/); assert.doesNotMatch(await line(box), /にほ/);
     };
     await select('Customer'); await fixture.getByRole('button', {name: 'Rename', exact: true}).click();
     const name = fixture.getByRole('textbox', {name: 'Element name', exact: true});
@@ -205,7 +208,7 @@ test('DS10: text that is being composed survives a data update in the name box, 
 
     await fixture.getByRole('button', {name: 'Source', exact: true}).click();
     const editor = page.locator('.sbn-designer-source textarea'); await editor.click(); await page.keyboard.press('Control+End');
-    await page.keyboard.type('    // '); await compose(editor, '    Price\n');
+    await page.keyboard.type('    // '); await page.keyboard.press('Enter'); await page.keyboard.press('ArrowUp'); await page.keyboard.press('End'); await compose(editor, '    Price\n');
 });
 
 test('DS12: the status dialog refuses review of an unfinished element and records who accepted it and when', async t => {

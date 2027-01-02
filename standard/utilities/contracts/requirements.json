@@ -337,12 +337,12 @@
         "project/tests/sbn/browser/requirements-designer.browser.mjs::DS10: a drag is one change however often the pointer moves",
         "project/tests/sbn/browser/requirements-designer.browser.mjs::DS10: when the system cancels a touch, the resize preview goes and nothing is written",
         "project/tests/sbn/browser/requirements-designer.browser.mjs::DS10: an update that arrives during a drag stays, and the old movement is not written over it",
-        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS10: text that is being composed survives a data update in the name box, the draft editor and the source pane",
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS10: text that is being composed survives a data update that arrives before it is saved, in the name box, the draft editor and the source pane",
         "project/tests/sbn/browser/utilities.browser.mjs::drag cancellation is clean, movement commits once, and connections have an explicit meaning",
         "project/tests/sbn/browser/resize-elements.browser.mjs::resize is keyboard accessible and Escape cancels a pointer preview without source edits"
       ],
       "gate": "g-designer",
-      "gap": "An update during renaming loses the typed name, Enter during composition saves an unfinished name, and the source drawer silently overwrites a change made by another program."
+      "gap": "An update during renaming loses the typed name, Enter during composition saves an unfinished name, the draft editor and the source pane save a half-composed word after a short pause and can leave it behind, and the source drawer silently overwrites a change made by another program."
     },
     {
       "id": "UTIL-DS11",

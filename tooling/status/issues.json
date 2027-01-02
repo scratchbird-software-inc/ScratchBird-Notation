@@ -379,6 +379,18 @@
    "note": "UTIL-DS10. An update while a name is typed closes the box and drops the text. Enter that only ends an input-method composition, as in Japanese, saves the unfinished name."
   },
   {
+   "id": "half-word-saved",
+   "title": "A half-composed word is saved, and can stay in the text",
+   "kind": "defect",
+   "items": [
+    "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "A browser test that failed on a slower computer, 2027-01-02.",
+   "note": "UTIL-DS10. The draft editor and the source pane save while the writer types, and do not wait for an input method to finish, as in Japanese. A pause of 0.3 seconds in the middle of a word writes the unfinished word into the source. Finishing the word corrects it. When another change arrives first, the unfinished word stays: in the source pane it then stands in front of the finished word."
+  },
+  {
    "id": "unsaved-mark-cleared",
    "title": "Asking for a download clears the unsaved mark when browser storage has failed",
    "kind": "defect",
@@ -573,6 +585,18 @@
    "state": "open",
    "source": "A website test that sometimes failed, traced during the full test run of 2027-01-02.",
    "note": "The loader (tooling/workspace/sbn-languages.mjs) stops waiting after 15 seconds. The page is then shown in English for good, even when the file arrives a moment later. This can happen on a slow connection or a very busy computer. Proven by delaying the file: after 10 seconds the page is translated, after 18 seconds it is not. The tools use the same loader."
+  },
+  {
+   "id": "gallery-loads-all",
+   "title": "The gallery page loads all its pictures at once",
+   "kind": "defect",
+   "items": [
+    "feat-website"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Measured while tracing slow website tests, 2027-01-02.",
+   "note": "264 of its 265 pictures are marked to load only when needed, and all were loaded when the page opened. It took 4 to 9 seconds to open on a busy computer. The cause is not known yet."
   }
  ]
 }
