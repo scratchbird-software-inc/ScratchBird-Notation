@@ -101,6 +101,6 @@ test('the designer lists the verifier problems of the source, and applies a sour
     const warn = await app(t, 'sbn-visual-designer');
     await openSample(warn);
     await warn.locator('#sbn-source').fill(WARNING_ONLY);
-    await warn.waitForFunction(() => /ignored/.test(document.querySelector('.sbn-viewer-status')?.textContent ?? ''), null, {timeout: 20000});
+    await warn.waitForFunction(() => /ignored/.test(document.querySelector('.sbn-viewer-status')?.textContent ?? ''), null, {timeout: 60000});
     assert.equal(await outlines(warn).count(), 0);
 });

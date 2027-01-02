@@ -9,7 +9,7 @@
    "milestone": "1.0.0",
    "complexity": "major",
    "state": "partly",
-   "note": "Today every package is private at version 0.0.0 and none has a command-line program.",
+   "note": "Every package has version 1.0.0, is still private, and none has a command-line program. They import each other by folder path, so a package does not install by itself yet.",
    "source": "owner direction 2027-01-01",
    "gates": [
     "g-packages",
@@ -21,7 +21,7 @@
    },
    "built": {
     "state": "partly",
-    "basis": "the packages build, but every one is private at version 0.0.0 and none has been packed"
+    "basis": "the packages build and pack; none has been installed from its packed file"
    },
    "covers": [
     "project/sbn/packages/*/package.json"
@@ -32,8 +32,8 @@
    "label": "Every npm package makes its licence clear",
    "milestone": "1.0.0",
    "complexity": "simple",
-   "state": "partly",
-   "note": "The README of each package starts with the two licences. Still to do: put the licence texts in each packed package.",
+   "state": "unjudged",
+   "note": "The README of each package starts with the two licences, and the packed package holds both texts and the licence of the icons in it.",
    "source": "website review passed on by the owner, 2027-01-01",
    "gates": [
     "g-packages",
@@ -41,13 +41,15 @@
    ],
    "accepted": false,
    "built": {
-    "state": "partly",
-    "basis": "the READMEs say it, with a test; the packages do not carry the licence texts yet"
+    "state": "yes",
+    "basis": "each package is packed in a test, and the licence texts in it are compared with the originals"
    },
    "covers": [
     "tooling/status/package-licence.md",
     "project/sbn/packages/*/README.md",
-    "project/tests/sbn/verification/documents.test.mjs"
+    "project/sbn/packages/*/LICENSE",
+    "project/sbn/packages/*/LICENSE-README.txt",
+    "project/tests/sbn/verification/{documents,release-packages}.test.mjs"
    ]
   },
   {
@@ -119,7 +121,8 @@
     "tooling/workspace/sbn-distribution.mjs",
     "tooling/website/package-modular.py",
     "project/tests/sbn/distribution/*",
-    "project/tests/sbn/browser/{bundler-runtime,modular,modular-loader,standalone}.browser.mjs"
+    "project/tests/sbn/browser/{bundler-runtime,modular,modular-loader,standalone}.browser.mjs",
+    "project/tests/sbn/browser/requirements-shared.browser.mjs"
    ]
   },
   {
@@ -127,8 +130,8 @@
    "label": "Version scheme primary.release.patch",
    "milestone": "1.0.0",
    "complexity": "simple",
-   "state": "missing",
-   "note": "First patch of 1.0.0 is 1.0.1.",
+   "state": "unjudged",
+   "note": "One version for every package, set to the coming release; the first patch of 1.0.0 is 1.0.1. The release notes have a part for each version.",
    "source": "owner direction 2027-01-01",
    "gates": [
     "g-version"
@@ -138,10 +141,14 @@
     "on": "2027-01-01"
    },
    "built": {
-    "state": "no",
-    "basis": "every package is still at 0.0.0"
+    "state": "yes",
+    "basis": "every package, the lock file, the release notes and the stability table have the version of the root package.json, with a test"
    },
-   "covers": []
+   "covers": [
+    "package.json",
+    "docs/RELEASE-NOTES.md",
+    "project/tests/sbn/verification/release-packages.test.mjs"
+   ]
   },
   {
    "id": "pkg-deploy-methods-decide",

@@ -59,7 +59,7 @@ The tools are browser modules. They have no server code, and they do not fetch a
 
 ## Status
 
-SBN is stabilising. `sbnd_v1.00` is the baseline for the notation. The tools are pre-release (version 0.0.0) and are not published to any package registry. [What is stable](standard/README.md#what-is-stable) lists every part, its version and whether it can still change. Not everything is final; [implementation and its limits](docs/SBN/IMPLEMENTATION.md) says what is open. The 0.8 proof of concept is retired and has no compatibility mode.
+SBN is stabilising. `sbnd_v1.00` is the baseline for the notation. The tools are pre-release: their version number is set to 1.0.0, and 1.0.0 is not released yet. They are not published to any package registry. [The release notes](docs/RELEASE-NOTES.md) say what it will hold. [What is stable](standard/README.md#what-is-stable) lists every part, its version and whether it can still change. Not everything is final; [implementation and its limits](docs/SBN/IMPLEMENTATION.md) says what is open. The 0.8 proof of concept is retired and has no compatibility mode.
 
 ## Build and test
 

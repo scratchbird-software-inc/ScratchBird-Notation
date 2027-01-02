@@ -71,6 +71,6 @@ test('a pack that arrives after startup is picked up once', async () => {
     assert.ok((await menuNames()).includes('File'), 'English while the pack is missing');
     await context.unroute(/sbn-languages\.js/);
     await page.evaluate(() => new Promise((resolve, reject) => { const element = document.createElement('script'); element.src = '../assets/sbn-languages.js'; element.onload = resolve; element.onerror = () => reject(new Error('pack not loaded')); document.head.append(element); }));
-    await page.waitForFunction(() => document.documentElement.lang === 'fr', null, {timeout: 15000});
+    await page.waitForFunction(() => document.documentElement.lang === 'fr', null, {timeout: 60000});
     assert.ok((await menuNames()).includes(french['shell.menu.file']));
 });

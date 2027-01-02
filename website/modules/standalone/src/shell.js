@@ -824,7 +824,7 @@ body[data-sbn-ui-presentation]:not([data-sbn-ui-presentation=standard]){line-hei
     for (const value of ['decode', 'structural', 'semantic', 'review', 'publication']) {
         const option = doc.createElement('option');
         option.value = value;
-        option.textContent = value;
+        setLabel(option, value);
         level.append(option);
     }
     level.value = 'semantic';
@@ -1209,10 +1209,10 @@ body[data-sbn-ui-presentation]:not([data-sbn-ui-presentation=standard]){line-hei
         const body = doc.createElement('div');
         body.className = 'app-report';
         const heading = doc.createElement('h2');
-        heading.textContent = t(report.reviewEligible ? 'shell.report.eligible' : 'shell.report.notEstablished', { outcome: report.outcome });
+        heading.textContent = t(report.reviewEligible ? 'shell.report.eligible' : 'shell.report.notEstablished', { outcome: t(report.outcome) });
         body.append(heading);
         const detail = doc.createElement('p');
-        detail.textContent = t('shell.report.detail', { level: report.level, checked: String(report.coverage.checked.length), ms: String(Math.round(report.stats.elapsedMs)) });
+        detail.textContent = t('shell.report.detail', { level: t(report.level), checked: String(report.coverage.checked.length), ms: String(Math.round(report.stats.elapsedMs)) });
         body.append(detail);
         const search = doc.createElement('input');
         search.placeholder = t('shell.report.filter');
@@ -1224,7 +1224,7 @@ body[data-sbn-ui-presentation]:not([data-sbn-ui-presentation=standard]){line-hei
             table.replaceChildren();
             for (const diagnostic of report.diagnostics.filter(d => (d.code + ' ' + d.message).toLowerCase().includes(search.value.toLowerCase()))) {
                 const row = doc.createElement('tr');
-                for (const text of [diagnostic.severity, diagnostic.code, diagnosticText(diagnostic), diagnostic.source ? diagnostic.source.file + ':' + diagnostic.source.start : '']) {
+                for (const text of [t(diagnostic.severity), diagnostic.code, diagnosticText(diagnostic), diagnostic.source ? diagnostic.source.file + ':' + diagnostic.source.start : '']) {
                     const cell = doc.createElement('td');
                     cell.textContent = text;
                     row.append(cell);
@@ -1267,7 +1267,7 @@ body[data-sbn-ui-presentation]:not([data-sbn-ui-presentation=standard]){line-hei
                 lastReport = report;
                 renderDiagnostics(report.diagnostics.filter(d => d.source));
                 renderReport(lastReport);
-                notify(t(bufferGeneration !== editGeneration ? 'shell.status.verificationStale' : 'shell.status.verification', { outcome: lastReport.outcome }));
+                notify(t(bufferGeneration !== editGeneration ? 'shell.status.verificationStale' : 'shell.status.verification', { outcome: t(lastReport.outcome) }));
             }
             else if (currentViewer) {
                 const runtime = factories.getRuntime?.(currentViewer), currentSources = runtime?.sources();

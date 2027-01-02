@@ -1,7 +1,7 @@
 {
  "id": "features",
- "title": "Features made before this report",
- "summary": "Work that was finished before the report existed, so that nothing already made is missing from it.",
+ "title": "Features",
+ "summary": "Work that was finished before the report existed, so that nothing already made is missing from it. Features the owner has asked for since then are at the end.",
  "items": [
   {
    "id": "feat-commands",
@@ -501,6 +501,48 @@
     "standard/codex/{RECONCILIATION,README}.md",
     "website/docs/index.html"
    ]
+  },
+  {
+   "id": "feat-packet-bytes",
+   "label": "Packet layout: byte positions, joined boxes and a repeat mark",
+   "milestone": "1.0.0",
+   "complexity": "complex",
+   "state": "missing",
+   "note": "Optional settings of packet.layout@1, so files made before look the same: positions in bytes at the left with a start value, a ruler in bytes, one tall box for a field that fills whole rows, a mark for a repeated record, and a short drawing of a long field that keeps its true size for the verifier.",
+   "source": "Requested by an AI that documents a software project with SBN; releases chosen by the owner, 2027-01-02.",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-02"
+   },
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
+  },
+  {
+   "id": "feat-reference-columns",
+   "label": "Reference sheet: leave out empty columns",
+   "milestone": "1.0.0",
+   "complexity": "simple",
+   "state": "missing",
+   "note": "doc.reference@1 always draws Default, Constraint and Since, also when no entry has a value there.",
+   "source": "Requested by an AI that documents a software project with SBN; releases chosen by the owner, 2027-01-02.",
+   "gates": [
+    "g-profiles"
+   ],
+   "accepted": {
+    "by": "owner",
+    "on": "2027-01-02"
+   },
+   "built": {
+    "state": "no",
+    "basis": "not started"
+   },
+   "covers": []
   }
  ]
 }

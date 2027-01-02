@@ -133,7 +133,8 @@
   "viewer.json:viewer.command.zoom",
   "viewer.json:viewer.group.zoom",
   "website.json:web.home.views.name.sipoc",
-  "website.json:web.learn.theme.base"
+  "website.json:web.learn.theme.base",
+  "words.json:error"
  ],
  "fr": [
   "content.json:c.03688ba6",
@@ -222,7 +223,8 @@
   "website.json:web.nav.guide",
   "website.json:web.nav.standard",
   "website.json:web.suite.weaver",
-  "website.json:web.theme.graphite"
+  "website.json:web.theme.graphite",
+  "words.json:publication"
  ],
  "hi": [
   "content.json:c.15dcb50a",
@@ -284,7 +286,8 @@
   "website.json:web.home.views.name.sipoc",
   "website.json:web.home.views.name.swot",
   "website.json:web.menu",
-  "website.json:web.project.notation"
+  "website.json:web.project.notation",
+  "words.json:valid"
  ],
  "it": [
   "content.json:c.0df44f9f",

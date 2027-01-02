@@ -1,0 +1,17 @@
+{
+ "budget-exceeded": "překročen limit",
+ "cancelled": "zrušeno",
+ "decode": "dekódování",
+ "error": "chyba",
+ "incomplete": "neúplné",
+ "info": "informace",
+ "invalid": "neplatné",
+ "publication": "publikace",
+ "review": "posouzení",
+ "semantic": "význam",
+ "stale": "zastaralé",
+ "structural": "struktura",
+ "unsupported": "nepodporováno",
+ "valid": "platné",
+ "warning": "upozornění"
+}

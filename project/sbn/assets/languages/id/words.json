@@ -1,0 +1,17 @@
+{
+ "budget-exceeded": "batas terlampaui",
+ "cancelled": "dibatalkan",
+ "decode": "pembacaan",
+ "error": "kesalahan",
+ "incomplete": "belum lengkap",
+ "info": "informasi",
+ "invalid": "tidak valid",
+ "publication": "publikasi",
+ "review": "peninjauan",
+ "semantic": "makna",
+ "stale": "usang",
+ "structural": "struktur",
+ "unsupported": "tidak didukung",
+ "valid": "valid",
+ "warning": "peringatan"
+}

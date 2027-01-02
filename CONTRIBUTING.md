@@ -10,7 +10,7 @@ Edit `standard/utilities/contracts` before intentionally changing the adopted AB
 
 The website's authored inputs, converted examples and build tooling are maintained together. Do not restore the old parser to regenerate examples. `python3 tooling/wiki/build-wiki.py` emits the complete wiki under `.work/builds/wiki`; deploy that content to the separate GitHub wiki repository. Wiki content is derived from the same current pages as the website.
 
-GitHub Actions runs standalone checks before publishing Pages on main. A manually dispatched release workflow produces a distribution artifact; it does not publish the retired `@sbn/notation` npm package. No package registry release is implied by the language contract identifier or the staging package version `0.0.0`.
+GitHub Actions runs standalone checks before publishing Pages on main. A manually dispatched release workflow produces a distribution artifact; it does not publish the retired `@sbn/notation` npm package. No package registry release is implied by the language contract identifier or by the package version: it is set to the coming release, and the packages stay private until the owner releases it. Every package has the version of the root `package.json`, in the form `primary.release.patch` (`1.0.0`, then `1.0.1`); [the release notes](docs/RELEASE-NOTES.md) have a part for each.
 
 For deeply nested checkout paths, set `SBN_TEMP_ROOT` to an owned short temporary directory before browser commands; Chromium has platform path-length limits for its temporary sockets. Other generated outputs remain under `.work`.
 

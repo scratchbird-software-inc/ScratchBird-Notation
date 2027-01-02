@@ -1,6 +1,6 @@
 {
  "about": "Written by tooling/status/collect.mjs from a full run of the suites. Do not edit.",
- "sources": "b5ba265d08178e50",
+ "sources": "4ca7ea100d726d62",
  "commands": {
   "g-check": "passed",
   "g-build": "passed",
@@ -12,20 +12,20 @@
  },
  "suites": {
   "unit": {
-   "tests": 4183,
-   "passed": 4183,
+   "tests": 4242,
+   "passed": 4242,
    "failed": 0,
    "skipped": 0
   },
   "browser": {
-   "tests": 1078,
-   "passed": 1078,
+   "tests": 1116,
+   "passed": 1116,
    "failed": 0,
    "skipped": 0
   },
   "website": {
-   "tests": 376,
-   "passed": 375,
+   "tests": 379,
+   "passed": 378,
    "failed": 0,
    "skipped": 1
   }
@@ -88,6 +88,9 @@
   "project/tests/sbn/browser/reflow.browser.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
   "project/tests/sbn/browser/relation-menu.browser.mjs": { "passed": 9, "failed": 0, "skipped": 0 },
   "project/tests/sbn/browser/relation-presentation.test.mjs": { "passed": 10, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/browser/requirements-designer.browser.mjs": { "passed": 11, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/browser/requirements-shared.browser.mjs": { "passed": 5, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/browser/requirements-viewer.browser.mjs": { "passed": 22, "failed": 0, "skipped": 0 },
   "project/tests/sbn/browser/resize-elements.browser.mjs": { "passed": 9, "failed": 0, "skipped": 0 },
   "project/tests/sbn/browser/retained-website-charts.test.mjs": { "passed": 9, "failed": 0, "skipped": 0 },
   "project/tests/sbn/browser/sbn-types.browser.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
@@ -143,6 +146,8 @@
   "project/tests/sbn/runtime/live-history.test.mjs": { "passed": 8, "failed": 0, "skipped": 0 },
   "project/tests/sbn/runtime/provider.test.mjs": { "passed": 9, "failed": 0, "skipped": 0 },
   "project/tests/sbn/runtime/publication.test.mjs": { "passed": 2, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/runtime/requirements-designer.test.mjs": { "passed": 19, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/runtime/requirements-viewer.test.mjs": { "passed": 1, "failed": 0, "skipped": 0 },
   "project/tests/sbn/runtime/save.test.mjs": { "passed": 1, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/a3.test.mjs": { "passed": 17, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/adr.test.mjs": { "passed": 14, "failed": 0, "skipped": 0 },
@@ -223,6 +228,7 @@
   "project/tests/sbn/verification/kano.test.mjs": { "passed": 10, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/language-catalogues.test.mjs": { "passed": 19, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/language-pack.test.mjs": { "passed": 3, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/verification/licence-split.test.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/lineage.test.mjs": { "passed": 11, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/map-diagnostics.test.mjs": { "passed": 7, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/matrix-diagnostics.test.mjs": { "passed": 11, "failed": 0, "skipped": 0 },
@@ -240,6 +246,7 @@
   "project/tests/sbn/verification/ngt.test.mjs": { "passed": 15, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/okr.test.mjs": { "passed": 16, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/olap.test.mjs": { "passed": 12, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/verification/old-names.test.mjs": { "passed": 2, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/ooo.test.mjs": { "passed": 18, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/orgchange.test.mjs": { "passed": 9, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/ost.test.mjs": { "passed": 14, "failed": 0, "skipped": 0 },
@@ -269,6 +276,7 @@
   "project/tests/sbn/verification/railroad-syntax.test.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/rbac.test.mjs": { "passed": 14, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/refdoc.test.mjs": { "passed": 13, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/verification/release-packages.test.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/removed-metadata-families.test.mjs": { "passed": 2, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/rendering-a3.test.mjs": { "passed": 11, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/rendering-adr.test.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
@@ -393,6 +401,7 @@
   "project/tests/sbn/verification/rendering-validation-plan.test.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/rendering-wardley-map.test.mjs": { "passed": 10, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/req.test.mjs": { "passed": 9, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/verification/requirements-verifier.test.mjs": { "passed": 27, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/resource-load-calendar.test.mjs": { "passed": 15, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/resource-load.test.mjs": { "passed": 12, "failed": 0, "skipped": 0 },
   "project/tests/sbn/verification/retro.test.mjs": { "passed": 16, "failed": 0, "skipped": 0 },
@@ -438,7 +447,7 @@
   "project/tests/sbn/verification/zip.test.mjs": { "passed": 7, "failed": 0, "skipped": 0 },
   "project/tests/sbn/website/ai-recipes.browser.mjs": { "passed": 114, "failed": 0, "skipped": 1 },
   "project/tests/sbn/website/ai-recipes.test.mjs": { "passed": 3, "failed": 0, "skipped": 0 },
-  "project/tests/sbn/website/ai-reference.test.mjs": { "passed": 3, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/website/ai-reference.test.mjs": { "passed": 5, "failed": 0, "skipped": 0 },
   "project/tests/sbn/website/contact-pages.test.mjs": { "passed": 3, "failed": 0, "skipped": 0 },
   "project/tests/sbn/website/converter-guides.test.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
   "project/tests/sbn/website/data-migration.test.mjs": { "passed": 6, "failed": 0, "skipped": 0 },
@@ -452,7 +461,7 @@
   "project/tests/sbn/website/home-diagnostic.test.mjs": { "passed": 2, "failed": 0, "skipped": 0 },
   "project/tests/sbn/website/home-live.browser.mjs": { "passed": 20, "failed": 0, "skipped": 0 },
   "project/tests/sbn/website/home-live.test.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
-  "project/tests/sbn/website/interface-languages.browser.mjs": { "passed": 21, "failed": 0, "skipped": 0 },
+  "project/tests/sbn/website/interface-languages.browser.mjs": { "passed": 22, "failed": 0, "skipped": 0 },
   "project/tests/sbn/website/language-pack.browser.mjs": { "passed": 5, "failed": 0, "skipped": 0 },
   "project/tests/sbn/website/learn-live.browser.mjs": { "passed": 4, "failed": 0, "skipped": 0 },
   "project/tests/sbn/website/learn-restyle.test.mjs": { "passed": 5, "failed": 0, "skipped": 0 },

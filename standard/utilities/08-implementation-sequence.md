@@ -16,6 +16,8 @@ G2 and the scene/metric foundations of G3 may proceed independently after G1 int
 
 Each gate must publish the implementation version, exact language/default/profile versions, requirement IDs, executed checks, remaining limitations and artifact paths. Use `UTIL-VW*`, `UTIL-DS*`, `UTIL-VF*` and `UTIL-SH*` IDs from the requirement register to avoid collisions with older unified-model view IDs. Short forms in these utility documents refer to that namespace only.
 
+The G1 evidence without an older ID has the IDs `UTIL-SH13` to `UTIL-SH17` (added 2027-01-02).
+
 ## Product boundaries
 
 The open foundation contains local single-user viewing, editing, logical verification, supplied passive updates, multiple local views/documents and declared local output adapters. It does not implement collaboration ownership, concurrent merges, user presence, shared voting, managed workflow execution, voice/video services, credentials, background server computation or deployment automation. Those closed providers may use the same public model/transactions/reports. A file describing a process does not authorize executing it.

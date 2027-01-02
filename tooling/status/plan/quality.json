@@ -100,18 +100,20 @@
    "label": "Release notes, checksums and a software bill of materials",
    "milestone": "1.0.0",
    "complexity": "moderate",
-   "state": "missing",
-   "note": "Proposed; each release ships with them.",
+   "state": "partly",
+   "note": "Proposed; each release ships with them. The release notes are started; checksums and the bill of materials are still to do.",
    "source": "proposed",
    "gates": [
     "g-deploy-ready"
    ],
    "accepted": false,
    "built": {
-    "state": "no",
-    "basis": "only the changelog exists"
+    "state": "partly",
+    "basis": "docs/RELEASE-NOTES.md exists"
    },
-   "covers": []
+   "covers": [
+    "docs/RELEASE-NOTES.md"
+   ]
   },
   {
    "id": "q-patch-process",
@@ -139,8 +141,8 @@
    "label": "No old project name, extension or private path anywhere",
    "milestone": "1.0.0",
    "complexity": "moderate",
-   "state": "partly",
-   "note": "The rename to ScratchBird Notation is merged; this keeps it that way in files, pages and the wiki.",
+   "state": "unjudged",
+   "note": "The rename to ScratchBird Notation is merged; a scan of every file, every page and the wiki keeps it that way.",
    "source": "owner direction 2026-12-31",
    "gates": [
     "g-old-names"
@@ -150,12 +152,14 @@
     "on": "2026-12-31"
    },
    "built": {
-    "state": "partly",
-    "basis": "the rename is merged; no test scans every file for the old names"
+    "state": "yes",
+    "basis": "tooling/status/old-names.mjs reads every file, and two tests run it"
    },
    "covers": [
     "website/index.html",
-    "project/tests/sbn/website/public-identity.test.mjs"
+    "project/tests/sbn/website/public-identity.test.mjs",
+    "tooling/status/old-names.mjs",
+    "project/tests/sbn/verification/old-names.test.mjs"
    ]
   }
  ]

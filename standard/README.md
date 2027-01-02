@@ -15,7 +15,7 @@ Current language: **sbnd_v1.00**. Utility API: **1.0**. The reconciled codex and
 | [Rendering specification](presentation/rendering-foundations.md) | none of its own yet | **Draft for review** | How every diagram is drawn. Each chapter is checked against the reference viewer and lists its open points. |
 | [Conformance set](conformance/README.md) | `sbn-conformance-cases-1` | **Draft for review** | It follows the rendering specification: when a rule changes, its cases change. Write down which commit you tested against. |
 | [Utility APIs](utilities/README.md) | `1.0` | **Mixed** | Each name of the browser API is marked `@stable`, `@experimental` or `@internal`. Use only the stable ones if you cannot follow every release. |
-| [Reference implementation libraries](../project/sbn/README.md) | `0.0.0` | **Pre-release** | They are not in any package registry yet. |
+| [Reference implementation libraries](../project/sbn/README.md) | `1.0.0` | **Pre-release** | The coming release. It is not released yet, and the packages are not in any registry. |
 
 - **Baseline:** Build on it. Until release 1.0 it can still change, and a change may mean that older files must be edited. Changes are in the changelog.
 - **Draft for review:** Written and tested, but not yet approved. Details may change.

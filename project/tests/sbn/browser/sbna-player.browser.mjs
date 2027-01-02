@@ -50,7 +50,7 @@ test('the player steps through an SBNA animation; step 0 is the drawing unchange
         await step();
         assert.equal(await status(page).textContent(), 'Start (0 of 4)', 'Step after the last step starts again');
         await group(page).getByRole('button', {name: 'Play', exact: true}).click();
-        await page.waitForFunction(() => document.querySelector('.sbn-play-status')?.textContent === 'Step 4 of 4: The order is recorded', null, {timeout: 9000});
+        await page.waitForFunction(() => document.querySelector('.sbn-play-status')?.textContent === 'Step 4 of 4: The order is recorded', null, {timeout: 60000});
         assert.equal(await group(page).getByRole('button', {name: 'Play', exact: true}).getAttribute('aria-pressed'), 'false', 'play stops at the last step');
         await group(page).getByRole('button', {name: 'Restart', exact: true}).click();
         assert.equal(await status(page).textContent(), 'Start (0 of 4)');

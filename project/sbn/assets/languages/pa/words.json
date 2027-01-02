@@ -1,0 +1,17 @@
+{
+ "budget-exceeded": "ਹੱਦ ਪਾਰ ਹੋਈ",
+ "cancelled": "ਰੱਦ ਕੀਤਾ ਗਿਆ",
+ "decode": "ਪੜ੍ਹਨਾ",
+ "error": "ਗਲਤੀ",
+ "incomplete": "ਅਧੂਰਾ",
+ "info": "ਜਾਣਕਾਰੀ",
+ "invalid": "ਗਲਤ",
+ "publication": "ਪ੍ਰਕਾਸ਼ਨ",
+ "review": "ਸਮੀਖਿਆ",
+ "semantic": "ਅਰਥ",
+ "stale": "ਪੁਰਾਣਾ",
+ "structural": "ਬਣਤਰ",
+ "unsupported": "ਸਮਰਥਿਤ ਨਹੀਂ",
+ "valid": "ਠੀਕ",
+ "warning": "ਚਿਤਾਵਨੀ"
+}

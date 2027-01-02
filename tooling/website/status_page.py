@@ -148,6 +148,15 @@ def pages():
             for x in mine:
                 out.append(f'<tr><th scope="row">{_e(x["label"])}</th><td>{KINDS[x["kind"]]}</td><td>{GATE[count["gates"][x["id"]]]}</td><td>{"Yes" if x["blocking"] else "No"}</td><td>{"Yes" if x["accepted"] else "Proposed"}</td><td>{_e(x["how"])}</td></tr>')
             out.append('</tbody></table>')
+            # The gates that come from the standard have requirements of their own: how many are proven, and what each of the others still lacks.
+            need = [(x, [q for q in count['requirements'] if q['gate'] == x['id']]) for x in mine]
+            need = [(x, qs) for x, qs in need if qs]
+            if need:
+                out.append('<h3>Requirements of the standard</h3><p>A gate of the standard passes only when every requirement in it is proven by a test that was read and that passed. This is what is proven and what is missing.</p><table><thead><tr><th>Gate</th><th>Proven</th><th>Still missing</th></tr></thead><tbody>')
+                for x, qs in need:
+                    gaps = [q for q in qs if q['state'] != 'proven']
+                    out.append(f'<tr><th scope="row">{_e(x["label"])}</th><td>{len(qs) - len(gaps)} of {len(qs)}</td><td>' + ('<ul>' + ''.join(f'<li><strong>{_e(q["title"])}</strong> ({_e(q["state"])}): {_e(q["gap"])}</li>' for q in gaps) + '</ul>' if gaps else 'Nothing') + '</td></tr>')
+                out.append('</tbody></table>')
         left = [(a, [i for i in items_of(a) if i['milestone'] == rel and i['accepted']]) for a in shown]
         if any(its for _, its in left):
             out.append('<h3>What is left</h3><table><thead><tr><th>Area</th><th>Requirements</th><th>Not finished</th><th>Finished, no passing test recorded</th><th>Waiting for review</th></tr></thead><tbody>')

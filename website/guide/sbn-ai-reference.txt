@@ -34,6 +34,7 @@ data NAME [from SOURCE]
 source NAME as host|file|calculation
 asset NAME as resource from "PATH"
 template NAME as ROLE
+selection NAME
 notes NAME : TITLE
     Literal Markdown content.
 
@@ -42,6 +43,26 @@ A diagram view is dynamic by default. For a fixed dashboard add with / surface.p
 
 An element declared in a view also creates its appearance. At file level it is unplaced. use creates an appearance; with below use changes only that appearance. Name appearances when a definition occurs more than once in a view; connect to the intended appearance name. Connectors need existing endpoint appearances in the view. at selects an existing field/port/member, not a new element. Binary roles remain binary; relation/endpoint syntax does not make them n-ary. A named relation may be shared at file level and placed with use. On a relation declared within a view, with / label.visible true|false, label.mode text|numbers and legend.include true|false change its local appearance; these also work below use. Omission inherits view/profile behaviour. Label visibility and legend inclusion are independent; numbers remain stable when a legend row is excluded. legend.placement none or chrome.legend off on the view hides its key. Internal mind-map relations always suppress labels/numbers/legend entries.
 Name-only entities are valid conceptual designs. element as entity creates an unnamed draft entity; it does not declare a name equal to <table>. Never invent fields merely to satisfy a picture.
+
+SELECTION RULES
+A view can pick its items by a rule instead of listing them. A file-level selection is a rule that several views share; a view may hold the same fields itself, but not both. roles lists element types. filters tests an item's own properties: op eq compares one value, op in a list. from and via go together and follow connectors for depth steps (0 to 8). include adds items and exclude removes them, in the view only.
+selection Orders
+    with
+        roles
+            item entity
+        filters
+            item
+                key description
+                op eq
+                value order
+element Invoice as entity
+    with
+        description order
+view Shared as sbn@1
+    with
+        selection
+            rule Orders
+End of the selection example.
 
 PROPERTIES AND DEFAULTS
 Use with below the owning declaration, followed by property lines. No file-level with.
@@ -237,6 +258,7 @@ source with: source_record
 asset with: asset_record
 template with: template_record
 endpoint with: endpoint
+selection with: selection_rule
 ELEMENT ROLES
 Use only roles allowed by the selected profile. Each line: roles = core type; content type; metadata type; properties type. Common element properties also apply. Core/role payloads never acquire invented semantic defaults. Optional metadata remains optional; supplied data must satisfy profile rules. Review adds core content completeness and profile rules, not a requirement to fill every metadata field.
 object = EL07;content_EL07;meta_object;props_api
@@ -783,7 +805,7 @@ subset-of = EL06,EL07,EL08,EL09,EL55>EL06,EL07,EL08,EL09,EL55;qualifiers_RL92;OR
 excludes = EL07,EL20,EL21,EL55>EL07,EL20,EL21,EL55;qualifiers_RL93;Symmetry and applicable scope explicit; ORM exclusion differs from access denial
 refines = ANY>ANY;qualifiers_RL94;Requirement refinement, decomposition and trace roles preserve their distinct contracts
 PROFILES
-Exactly 220 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
+Exactly 249 registered profiles. Each row: profile ID, projection family, allowed element set E, allowed relation set L, projection.options type, standard overrides by full owning path, rule IDs R. Defaults outside projection.options are NOT projection options. An exact view ID does not activate a short recipe. Use element/connect statements with exact roles. Do not infer that a chart has its own profile from its mark name. E/L/R are reference labels only.
 sbn@1 graph E1 L1 opts_sbn@1 defaults={"appearance.body":"title","appearance.columns":[{"id":"field","path":"field"}],"design.state":"draft","entity.placeholder":"<table>"} R1,R2,R3,R4
 flow.basic@1 graph E2 L2 opts_sbn@1 R5,R6,R7
 dfd.gane_sarson@1 graph E3 L3 opts_sbn@1 R8,R9,R10
@@ -2620,6 +2642,7 @@ rule_value=(ref_or_text|expression)
 run_status="planned"|"running"|"completed"|"failed"|"cancelled"
 scale=bounds+{name:label;levels:strings;unit:ref_or_text}
 schema_shape="scalar"|"object"|"record"|"array"|"map"|"set"|"variant"
+selection_rule={title:label;description:text="";filters:filters=[];roles:strings=[];from:refs=[];via:strings=[];depth:int>=0<=8=1;direction:"out"|"in"|"both"="both"}
 selection_slice={fields:refs;filter:guard}
 semantic_endpoint={cardinality:cardinality;role:label;mark:id;ordered:bool;unique:bool;navigable:bool}
 session_visibility="attributed"|"anonymous"|"mixed"

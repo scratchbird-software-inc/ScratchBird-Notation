@@ -1,6 +1,6 @@
 {
   "name": "@sbn/types",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Declaration-only contracts for the new SBN language and standalone utilities.",
@@ -22,7 +22,9 @@
   "files": [
     "src",
     "contract-manifest.json",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "LICENSE-README.txt"
   ],
   "sideEffects": false,
   "license": "GPL-2.0-or-later"

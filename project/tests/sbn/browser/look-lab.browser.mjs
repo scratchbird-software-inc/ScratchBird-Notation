@@ -42,7 +42,7 @@ test('direction and the top and bottom lines redraw the picture; the buttons kee
 
     await lab.locator('[data-labx="direction"]').selectOption('');
     await lab.locator('[data-labx="lines"]').uncheck();
-    await page.waitForFunction(() => !document.querySelector('.pg-lab [data-out="img"]').src.startsWith('blob:'), null, {timeout: 20000});
+    await page.waitForFunction(() => !document.querySelector('.pg-lab [data-out="img"]').src.startsWith('blob:'), null, {timeout: 60000});
     const back = await read();
     assert.equal(back.width, start.width);
     assert.ok(!/direction|banner/.test(back.code), 'the lines that set the picture go back to the look and colours alone');

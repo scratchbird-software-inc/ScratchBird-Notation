@@ -1,6 +1,6 @@
 {
   "namespace": "UTIL",
-  "status": "specification acceptance scenarios; product implementation not tested",
+  "status": "acceptance scenarios of the specification; implementation_state and product_evidence say how far each is proven by tests (see ../06-performance-and-acceptance.md)",
   "requirements": [
     {
       "id": "UTIL-VW01",
@@ -8,9 +8,16 @@
       "specification": "02-viewer.md",
       "title": "Offline open",
       "scenario": "Open selected entry/include files from bundled HTML with network disabled.",
-      "expected": "Initial visible scene and explicit verification coverage; no server/fetch needed.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "expected": "Initial visible scene and explicit coverage of what was loaded and what is missing; no server/fetch needed.",
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW01: selected entry, include and picture files open from the page on disk without any other read",
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW01: opening checks the structure once, and drawing again does not check",
+        "project/tests/sbn/browser/standalone.browser.mjs::offline viewer shell opens all native examples with read-only source and real Blob workers",
+        "project/tests/sbn/browser/viewer-verification.browser.mjs::a viewer renders without verifying and verifies only while a designer is attached",
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::SH07: includes and pictures come only from the supplied files, and what is missing is named"
+      ],
+      "gate": "g-viewer"
     },
     {
       "id": "UTIL-VW02",
@@ -19,8 +26,14 @@
       "title": "Spatial workarea",
       "scenario": "Navigate W4, expand/restore a view and follow an offscreen link.",
       "expected": "Authored placements unchanged; stable identities; only visible scene mounted.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW02: among 100 placed views only the four in sight are mounted, and an off-screen link opens its view",
+        "project/tests/sbn/browser/ux-viewer.browser.mjs::expansion isolates view paper, restores navigation, and never changes semantic scene or exports",
+        "project/tests/sbn/browser/ux-viewer.browser.mjs::mini-cards preserve complete export content and allow keyboard expansion"
+      ],
+      "gate": "g-multiview",
+      "gap": "Navigation is proven for 100 views of 2 definitions each, not for W4 at its full size of 5,000 definitions, which took 102 seconds to open once on a busy computer."
     },
     {
       "id": "UTIL-VW03",
@@ -29,8 +42,12 @@
       "title": "Qualified names",
       "scenario": "Two included files define the same reference name and repeated display labels.",
       "expected": "Resolve by file-qualified identity; only entry workarea active.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW03: equal names and titles in two included files stay separate, and only the first file sets the workarea",
+        "project/tests/sbn/language/language.test.mjs::include closure supports cycles and file-qualified duplicate names without parsing CSS"
+      ],
+      "gate": "g-viewer"
     },
     {
       "id": "UTIL-VW04",
@@ -39,8 +56,12 @@
       "title": "Progressive drafts",
       "scenario": "Display unnamed/title-only/freeform and structured native ERD in one workarea.",
       "expected": "All legal draft forms shown; status, style, details and body mode independent.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW04: unnamed, title-only, free-form and structured entities are shown together",
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW04: status, style, shown details and body mode change one at a time"
+      ],
+      "gate": "g-viewer"
     },
     {
       "id": "UTIL-VW05",
@@ -49,8 +70,13 @@
       "title": "Shared occurrences",
       "scenario": "Show two appearances of one definition with different local presentation.",
       "expected": "Shared content consistent; occurrence settings and focus survive culling.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW05: two appearances share content, keep their own settings, and the chosen one stays chosen while out of sight",
+        "project/tests/sbn/browser/presentation.test.mjs::repeated appearances have distinct identities while sharing their definition"
+      ],
+      "gate": "g-viewer",
+      "gap": "The selected appearance survives leaving the screen, but the keyboard focus is lost, and \"go to the focused item\" goes to the first appearance instead."
     },
     {
       "id": "UTIL-VW06",
@@ -59,8 +85,15 @@
       "title": "Passive revisions",
       "scenario": "Stream replacement and ordered keyed updates with a schema change.",
       "expected": "Coherent revision vector; no keyed delta loss; no participation controls.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW06: replacements with a new column and keyed updates in order show every row with one revision vector",
+        "project/tests/sbn/runtime/provider.test.mjs::provider replacement uses direct data columns/rows; keyed rows preserve order and validate keys",
+        "project/tests/sbn/runtime/provider.test.mjs::mixed source/data changes commit once and invalid data leaves both source and model unchanged",
+        "project/tests/sbn/browser/utilities.browser.mjs::supplied live updates display passively and malformed updates retain a labeled last valid scene"
+      ],
+      "gate": "g-multiview",
+      "gap": "Keyed updates sent one after another are all shown, but overlapping ones are all refused, where the specification wants them combined or applied in order."
     },
     {
       "id": "UTIL-VW07",
@@ -69,8 +102,13 @@
       "title": "Stale evidence",
       "scenario": "Update data used by an Accepted scope while its verifier job is outstanding.",
       "expected": "Stored status unchanged; stale evidence marked; old result cannot clear marker.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW07: new data marks an accepted view as needing a new check, and an older check result does not clear the mark",
+        "project/tests/sbn/runtime/provider.test.mjs::accepted views receive live data, keep their stored state, and expose stale evidence"
+      ],
+      "gate": "g-multiview",
+      "gap": "An older check result cannot clear the stale mark, but any rejected update can erase it for good, and the drawn item itself is never marked."
     },
     {
       "id": "UTIL-VW08",
@@ -79,8 +117,13 @@
       "title": "Missing capability",
       "scenario": "Open an unsupported profile, then install its trusted compatible pack.",
       "expected": "Named placeholder preserves source; exact profile resumes without substitution.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW08: an unknown profile is named and kept, and installing its pack draws it without opening again",
+        "project/tests/sbn/distribution/modular-host.test.mjs::missing or incompatible packs preserve the prior model and return explicit failure",
+        "project/tests/sbn/browser/presentation-packs.test.mjs::missing presentation families remain unavailable until explicitly installed"
+      ],
+      "gate": "g-viewer"
     },
     {
       "id": "UTIL-VW09",
@@ -89,8 +132,13 @@
       "title": "Accessible inspection",
       "scenario": "Keyboard/search to an offscreen entity and inspect truncated cell/hidden field.",
       "expected": "Full semantic text reachable; focus survives scene patch; no dependence on SVG node presence.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW09: the keyboard finds an entity that is out of sight and reads its cut cell and hidden field in full",
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW09: a focused item on the canvas keeps the keyboard focus when its text changes"
+      ],
+      "gate": "g-viewer",
+      "gap": "Every text can be reached by keyboard, but focus in the navigator and in Item details is lost whenever the document updates."
     },
     {
       "id": "UTIL-VW10",
@@ -99,8 +147,13 @@
       "title": "Coherent capture",
       "scenario": "Export whole document while viewport is a small corner; then request missing adapter.",
       "expected": "Full declared scope and revision manifest; unsupported format is explicit.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW10: a capture holds the whole document while the screen shows a corner, and a missing format is refused",
+        "project/tests/sbn/browser/utilities.browser.mjs::viewer displays connections, has no editor, and navigation/preview leave source unchanged"
+      ],
+      "gate": "g-viewer",
+      "gap": "The manifest does not record which profile packs, in which versions, made the picture."
     },
     {
       "id": "UTIL-VW11",
@@ -109,8 +162,15 @@
       "title": "Instance isolation",
       "scenario": "Two viewers share a runtime; a third uses another runtime with different packs.",
       "expected": "Per-view camera; no global registry/style mutation; one destroy does not affect other leases.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW11: viewers on one runtime have their own camera, other packs stay in their runtime, and closing one leaves the others",
+        "project/tests/sbn/browser/complete.browser.mjs::separate viewer instances do not share SVG clipping identifiers",
+        "project/tests/sbn/runtime/execution.test.mjs::trusted pack registration is atomic, versioned and isolated between runtimes",
+        "project/tests/sbn/browser/utilities.browser.mjs::untrusted content stays text and separate instances survive another instance disposal"
+      ],
+      "gate": "g-viewer",
+      "gap": "Nothing of the host page changes its look, but the viewer adds shared style elements to the page head, which the requirement forbids if read literally."
     },
     {
       "id": "UTIL-VW12",
@@ -119,8 +179,14 @@
       "title": "Read-only disposal",
       "scenario": "Navigate/select/preview/capture then destroy twice.",
       "expected": "No source/status changes; no imported command service; owned resources released.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW12: reading, previewing and capturing change nothing, and closing twice releases everything",
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW12: the viewer pages do not contain the command service",
+        "project/tests/sbn/runtime/requirements-viewer.test.mjs::VW12: the viewer imports no command service and no designer code"
+      ],
+      "gate": "g-viewer",
+      "gap": "Everything in the scenario is released, but a viewer closed while an animation plays leaves the animation timer running."
     },
     {
       "id": "UTIL-DS01",
@@ -129,8 +195,11 @@
       "title": "Composition",
       "scenario": "Attach and detach designer on an existing populated viewer.",
       "expected": "Same runtime/scene/camera; detached viewer read-only and usable.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS01: a designer comes and goes on a filled viewer without moving the view, and leaves a working read-only viewer"
+      ],
+      "gate": "g-designer"
     },
     {
       "id": "UTIL-DS02",
@@ -139,8 +208,13 @@
       "title": "Native creation",
       "scenario": "Select SBN/ERD, Draft and handdrawn; add first entity without coordinates.",
       "expected": "Centered in active viewport; <table> placeholder; independent status/style.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS02: a first entity needs no position, shows <table> in the visible part, and drawing style and status stay apart",
+        "project/tests/sbn/browser/new-diagram.browser.mjs::native New clears edits and history; Cancel stays empty; a new ERD is immediately editable"
+      ],
+      "gate": "g-designer",
+      "gap": "A new entity has its top-left corner, not its centre, at the centre of the visible area."
     },
     {
       "id": "UTIL-DS03",
@@ -149,8 +223,15 @@
       "title": "Provisional title",
       "scenario": "Edit display title and reference name separately; choose scoped font.",
       "expected": "Reference uniqueness checked; display labels legal; only selected typography scope set.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS03: a reference name is unique in its file, a display title may repeat, and the two change separately",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS03: a font chosen for one appearance is written on that appearance only",
+        "project/tests/sbn/browser/utilities.browser.mjs::designer supports free draft, explicit columns conversion, details, title, undo, and save",
+        "project/tests/sbn/browser/drawers.browser.mjs::switching shared-element occurrences cancels pending edits to the previous appearance"
+      ],
+      "gate": "g-designer",
+      "gap": "The designer has no control that changes an element's reference name: Rename and the Name field change only the display title."
     },
     {
       "id": "UTIL-DS04",
@@ -159,8 +240,15 @@
       "title": "Draft conversion",
       "scenario": "Convert field-list and explicit header-table drafts with empty/quoted cells.",
       "expected": "Explicit interpretation; no guessed header loss; original text recoverable.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS04: a header table keeps empty, absent and quoted cells apart, and the draft text stays exact after reopening",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS04: a field list keeps a first line that looks like a header as a field, and keeps the draft text",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS04: a conversion needs a named interpretation, and a table that does not fit its header changes nothing",
+        "project/tests/sbn/browser/utilities.browser.mjs::designer supports free draft, explicit columns conversion, details, title, undo, and save"
+      ],
+      "gate": "g-designer",
+      "gap": "When the first line of a draft is indented, those spaces are dropped when the draft is read, so the editor cannot give back the exact original text."
     },
     {
       "id": "UTIL-DS05",
@@ -169,8 +257,12 @@
       "title": "Field visibility",
       "scenario": "Select Name/Domain/Key then change local table headers.",
       "expected": "Menus derive from correct schema; visibility preserves values; provisional domain reusable.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS05: the details menu follows the header of the table, and a hidden column keeps its values",
+        "project/tests/sbn/runtime/commands.test.mjs::native progressive ERD retains draft, exposes details, reuses domains and round trips source history"
+      ],
+      "gate": "g-designer"
     },
     {
       "id": "UTIL-DS06",
@@ -179,8 +271,13 @@
       "title": "Defaults",
       "scenario": "Change and reset an inherited typed setting under two different methods.",
       "expected": "File > scoped CSS > standard; reset omits property; no foreign rule/style leakage.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS06: a file value wins over scoped CSS, CSS over the standard, and a reset removes the property in two methods",
+        "project/tests/sbn/verification/verification.test.mjs::file CSS standard precedence preserves invalid explicit values",
+        "project/tests/sbn/browser/properties.browser.mjs::property reset retains inheritance and advanced edits remain explicit"
+      ],
+      "gate": "g-designer"
     },
     {
       "id": "UTIL-DS07",
@@ -189,8 +286,14 @@
       "title": "Relations",
       "scenario": "Create/reconnect members and attempt a disallowed role/endpoint.",
       "expected": "Exact profile contracts enforced; invalid command diagnostic; no partial commit.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS07: a connection of a wrong kind or between wrong elements is refused with its reason and changes nothing",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS07: a connection moves to another field of the same table, and a field of another table is refused",
+        "project/tests/sbn/browser/ux-designer.browser.mjs::click-click connections use legal verbs, and pinch cancels a pending port drag"
+      ],
+      "gate": "g-designer",
+      "gap": "The designer has no connection tool to reconnect a connection or to connect fields, only the raw endpoints setting, and that setting writes generated ids that can make the saved file impossible to open."
     },
     {
       "id": "UTIL-DS08",
@@ -199,8 +302,12 @@
       "title": "Atomic edit",
       "scenario": "Prepare a multi-file rename then change a read dependency before commit.",
       "expected": "Conflict returned; no partial patches/model mutation; reprepare required.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS08: a rename over two files stops when a third file it read has changed, and works after it is prepared again",
+        "project/tests/sbn/runtime/commands.test.mjs::revoked authority and stale prepared revisions cannot commit or change history"
+      ],
+      "gate": "g-designer"
     },
     {
       "id": "UTIL-DS09",
@@ -209,8 +316,14 @@
       "title": "Source preservation",
       "scenario": "Edit visually around notes/comments/quotes/skipped cells; type broken source.",
       "expected": "Untouched formatting and omissions retained; broken buffer recoverable; affected scene marked stale.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS09: a visual edit only adds its own lines around notes, comments, quotes and skipped cells",
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS09: source that does not parse keeps the diagram, and the typed text comes back after a reload and in a download",
+        "project/tests/sbn/language/language.test.mjs::raw note editing preserves named headers, sibling notes and unrelated source"
+      ],
+      "gate": "g-designer",
+      "gap": "While typed source is broken the old diagram is not marked as out of date, and editing one table cell rewrites the quoting of the whole table."
     },
     {
       "id": "UTIL-DS10",
@@ -219,8 +332,17 @@
       "title": "Gesture transaction",
       "scenario": "Drag/resize with pointer cancellation and IME text entry while data updates.",
       "expected": "One gesture commit; cancel restores preview; text composition and local drafts preserved.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS10: a drag is one change however often the pointer moves",
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS10: when the system cancels a touch, the resize preview goes and nothing is written",
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS10: an update that arrives during a drag stays, and the old movement is not written over it",
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS10: text that is being composed survives a data update that arrives before it is saved, in the name box, the draft editor and the source pane",
+        "project/tests/sbn/browser/utilities.browser.mjs::drag cancellation is clean, movement commits once, and connections have an explicit meaning",
+        "project/tests/sbn/browser/resize-elements.browser.mjs::resize is keyboard accessible and Escape cancels a pointer preview without source edits"
+      ],
+      "gate": "g-designer",
+      "gap": "An update during renaming loses the typed name, Enter during composition saves an unfinished name, the draft editor and the source pane save a half-composed word after a short pause and can leave it behind, and the source drawer silently overwrites a change made by another program."
     },
     {
       "id": "UTIL-DS11",
@@ -229,8 +351,15 @@
       "title": "History",
       "scenario": "Undo/redo content edits to budget then attempt undo of lifecycle transition.",
       "expected": "Bounded patch history; no return to Draft or authority bypass; checkpoint retained.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS11: undo history keeps to its number of commands and its size, says so, and keeps the current text",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS11: undo never goes back over a change of status, and typing the old status is refused",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS11: undo and redo ask for the present authority, and a refusal leaves the step in the history",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS11: without a setting the history holds 200 commands"
+      ],
+      "gate": "g-designer",
+      "gap": "When the oldest undo steps are dropped the program is told, but the user sees no message."
     },
     {
       "id": "UTIL-DS12",
@@ -239,8 +368,16 @@
       "title": "Lifecycle",
       "scenario": "Review incomplete/complete scopes, accept with event, reopen with and without authority.",
       "expected": "Only eligible explicit transitions; acceptance user/time; protected changes require reopening.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS12: an unfinished element cannot enter review, and Accepted needs the event of the signed-in person",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS12: accepted content opens again only with the authority to reopen, and its data is protected until then",
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS12: the status dialog refuses review of an unfinished element and records who accepted it and when",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS12: a draft typed in the source text cannot enter review either",
+        "project/tests/sbn/runtime/commands.test.mjs::review and acceptance enforce lifecycle, protect transitive definitions and preserve reopening history",
+        "project/tests/sbn/verification/verification.test.mjs::fabricated public reports cannot authorize incomplete content"
+      ],
+      "gate": "g-designer"
     },
     {
       "id": "UTIL-DS13",
@@ -249,8 +386,14 @@
       "title": "Local save/recovery",
       "scenario": "Save dirty multi-file state, deny optional storage, exhaust recovery quota.",
       "expected": "Sources retained; downloadable artifacts; no false claim of durable save.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-designer.browser.mjs::DS13: when ",
+        "project/tests/sbn/browser/ux-shell.browser.mjs::Download includes unapplied source and keeps a recoverable copy",
+        "project/tests/sbn/browser/utilities.browser.mjs::designer supports free draft, explicit columns conversion, details, title, undo, and save"
+      ],
+      "gate": "g-designer",
+      "gap": "When browser storage fails, asking for a download removes the unsaved mark and the warning on closing, although no saved copy is confirmed."
     },
     {
       "id": "UTIL-DS14",
@@ -259,8 +402,10 @@
       "title": "Profile editing",
       "scenario": "For every route create/edit its admitted roles, metadata and relations.",
       "expected": "Registered typed controls plus exact command descriptors; no generic placeholder counted as coverage.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "not proven",
+      "product_evidence": [],
+      "gate": "g-profiles",
+      "gap": "Its tests have not been read against this requirement yet."
     },
     {
       "id": "UTIL-DS15",
@@ -269,8 +414,14 @@
       "title": "AI/host proposal",
       "scenario": "Supply a proposed source or model command through a host adapter.",
       "expected": "Same prepare/verify/authority/commit path; no automatic acceptance or execution.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS15: a proposed text or command waits for a commit, asks the authority twice, and can be thrown away",
+        "project/tests/sbn/runtime/requirements-designer.test.mjs::DS15: a proposal that is wrong, accepts itself or has no authority changes nothing",
+        "project/tests/sbn/runtime/commands.test.mjs::changed registered rules invalidate prepared edits before any source mutation",
+        "project/tests/sbn/runtime/commands.test.mjs::source and property routes cannot manufacture accepted state or acceptance history"
+      ],
+      "gate": "g-designer"
     },
     {
       "id": "UTIL-VF01",
@@ -279,8 +430,13 @@
       "title": "Headless",
       "scenario": "Import verifier under Node/cooperative executor without DOM or browser globals.",
       "expected": "No viewer/editor/renderer dependency or semantic rendering call.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF01: checking works where every browser global is forbidden, directly and through the cooperative executor",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF01: the verifier and its rule packs import no viewer, designer or drawing module",
+        "project/tests/sbn/distribution/modular-host.test.mjs::headless modular verifier leaf excludes runtime state, editing and rendering implementations"
+      ],
+      "gate": "g-verifier"
     },
     {
       "id": "UTIL-VF02",
@@ -289,8 +445,13 @@
       "title": "Input equivalence",
       "scenario": "Check decoded source set and equivalent normalized snapshot.",
       "expected": "Same rule outcomes/targets at same scope/purpose/version; source spans where supplied.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF02: sources that decode without an error and their snapshot give the same outcome, rules and targets at every level",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF02: a snapshot checked together with its decode findings gives the answer of the sources, also for faults that decoding finds"
+      ],
+      "gate": "g-verifier",
+      "gap": "When decoding itself finds a fault (missing include, unresolved or duplicate name, unknown property), a plain snapshot check gives another code and sometimes another outcome than the source check."
     },
     {
       "id": "UTIL-VF03",
@@ -299,8 +460,11 @@
       "title": "Diagnostics",
       "scenario": "Supply malformed indentation, duplicate names, wrong endpoints and invalid values.",
       "expected": "Specific file/span/code; no mutation or automatic repair.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF03: each fault is reported with its own code at its own place, and the supplied text is not changed"
+      ],
+      "gate": "g-verifier"
     },
     {
       "id": "UTIL-VF04",
@@ -309,8 +473,13 @@
       "title": "Draft distinction",
       "scenario": "Verify sparse native draft structurally, then request physical-schema review.",
       "expected": "Structural validity not confused with complete review; missing facts not zero/false.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF04: a sparse native draft is structurally valid, and physical review names the missing facts without inventing values",
+        "project/tests/sbn/verification/verification.test.mjs::draft body and incomplete work can pass structure but block review",
+        "project/tests/sbn/verification/verification.test.mjs::physical-schema completeness reads declared row types without requiring them in conceptual design"
+      ],
+      "gate": "g-verifier"
     },
     {
       "id": "UTIL-VF05",
@@ -319,18 +488,24 @@
       "title": "Stage coverage",
       "scenario": "Request structure only, full review and publication with missing metrics.",
       "expected": "Explicit check level/coverage; no unrequested success; missing evidence incomplete/unsupported.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF05: a report states its level; a lower level never claims a higher one and missing measurements stay incomplete",
+        "project/tests/sbn/verification/verification.test.mjs::publication does not claim an unavailable document adapter from metrics alone"
+      ],
+      "gate": "g-verifier"
     },
     {
       "id": "UTIL-VF06",
       "owner": "sbn-verifier",
       "specification": "04-verifier.md",
       "title": "Exact profiles",
-      "scenario": "Replay positive/negative witnesses for all 151 retained profiles.",
+      "scenario": "Replay positive/negative witnesses for every retained profiles.",
       "expected": "Full declared bounded rules/limits preserved; foreign method semantics separate.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "not proven",
+      "product_evidence": [],
+      "gate": "g-profiles",
+      "gap": "Its tests have not been read against this requirement yet."
     },
     {
       "id": "UTIL-VF07",
@@ -339,8 +514,13 @@
       "title": "Global scope",
       "scenario": "Hide/offload a graph node participating in a cycle or second root.",
       "expected": "Global rule sees full closure or reports incomplete; visible subset cannot pass.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF07: a cycle or a second root is still found when its nodes are hidden or not placed",
+        "project/tests/sbn/verification/verification.test.mjs::mindmap cycles are checked even when verifying one node",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF07: when the nodes of a cycle or a second root are offloaded the part in view is incomplete, not valid"
+      ],
+      "gate": "g-verifier"
     },
     {
       "id": "UTIL-VF08",
@@ -349,8 +529,13 @@
       "title": "Dependency cache",
       "scenario": "Change comment, cell, shared domain and profile version in turn.",
       "expected": "Only safe caches reused; dynamic dependencies tracked; full-scope rules invalidated when required.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF08: a comment keeps rule results; a cell, a shared domain and a profile version run the rules again",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF08: a second root that is added or removed is seen at once by the same verifier",
+        "project/tests/sbn/verification/verification.test.mjs::cached reports retain scope/version and semantic fingerprints must match"
+      ],
+      "gate": "g-verifier"
     },
     {
       "id": "UTIL-VF09",
@@ -359,8 +544,15 @@
       "title": "Stale reports",
       "scenario": "Complete old work after relevant revision/font/purpose change.",
       "expected": "Stale result not applied; unrelated source-only edits can remap locations safely.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF09: a runtime refuses a finished check that belongs to another revision, font generation or purpose",
+        "project/tests/sbn/runtime/provider.test.mjs::a newer open supersedes worker decode without stale diagnostics replacing current state",
+        "project/tests/sbn/execution/worker.test.mjs::full echoed metadata fences stale results and disposal settles pending requests",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF13: the semantic pass needs no measurement; publication passes only with current, covering measurements",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF09: after a comment edit a reused finding points at the right place in the new text"
+      ],
+      "gate": "g-verifier"
     },
     {
       "id": "UTIL-VF10",
@@ -369,8 +561,15 @@
       "title": "Transition eligibility",
       "scenario": "Ask about Draft exit, review, acceptance and authorized reopening.",
       "expected": "Eligibility only; verifier never sets status; offline identity limits explicit.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF10: the verifier answers every lifecycle step and changes nothing",
+        "project/tests/sbn/verification/verification.test.mjs::lifecycle transition matrix requires current evidence and explicit grants",
+        "project/tests/sbn/verification/verification.test.mjs::acceptance attribution rejects malformed dates and reopening requires authority",
+        "project/tests/sbn/verification/verification.test.mjs::fabricated public reports cannot authorize incomplete content"
+      ],
+      "gate": "g-verifier",
+      "gap": "Nothing the product returns or shows says that an offline check cannot prove who the accepting user is."
     },
     {
       "id": "UTIL-VF11",
@@ -379,8 +578,15 @@
       "title": "Budget/cancel",
       "scenario": "Interrupt expensive check or exceed a work/memory budget.",
       "expected": "Exactly one terminal outcome; checked coverage retained; never false valid.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF11: a check stopped while a rule is running ends once, as stopped, and is never valid",
+        "project/tests/sbn/execution/worker.test.mjs::cancellation resolves pending work, terminates idle worker, and ignores late replies",
+        "project/tests/sbn/verification/verification.test.mjs::source budgets account decoding and source cancellation returns typed reports",
+        "project/tests/sbn/execution/worker.test.mjs::worker elapsed deadline is bounded and decode work/memory budgets are enforced in fallback"
+      ],
+      "gate": "g-verifier",
+      "gap": "A check that is cancelled or runs out of budget while rules run loses the coverage and findings of the rules that had already finished."
     },
     {
       "id": "UTIL-VF12",
@@ -389,8 +595,14 @@
       "title": "Unknown pack",
       "scenario": "Load unsupported language/profile/default or partial provider.",
       "expected": "Explicit missing capability and preserved source; no nearest-profile substitution.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF12: an unsupported language, profile, default or pack is named, and no near one is used instead",
+        "project/tests/sbn/verification/verification.test.mjs::missing profile packs and unknown purposes remain unsupported",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF12: a provider that supplied only part of the workarea cannot give a complete result"
+      ],
+      "gate": "g-verifier",
+      "gap": "A profile name or version the standard does not have is reported as an error in the text (invalid, nothing in missing), not as a missing capability."
     },
     {
       "id": "UTIL-VF13",
@@ -399,8 +611,12 @@
       "title": "Publication independence",
       "scenario": "Check semantic model without renderer; later supply explicit metric evidence.",
       "expected": "Semantic pass independent; publication eligibility tied to supplied current evidence.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF13: the semantic pass needs no measurement; publication passes only with current, covering measurements",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF01: the verifier and its rule packs import no viewer, designer or drawing module"
+      ],
+      "gate": "g-verifier"
     },
     {
       "id": "UTIL-SH01",
@@ -409,8 +625,16 @@
       "title": "Contract versions",
       "scenario": "Load exact language/default/profile versions across modules.",
       "expected": "Single codex authority; incompatibility diagnosed before pack activation.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::SH01: every module uses the one adopted catalogue of profiles and properties",
+        "project/tests/sbn/verification/complete-profiles.test.mjs::complete pack contains exact adopted152descriptors and preserves native edition isolation",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::SH01: a pack for another language, default or pack version is refused before any of it is active",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::VF12: an unsupported language, profile, default or pack is named, and no near one is used instead",
+        "project/tests/sbn/runtime/execution.test.mjs::trusted pack registration is atomic, versioned and isolated between runtimes",
+        "project/tests/sbn/distribution/modular-host.test.mjs::missing or incompatible packs preserve the prior model and return explicit failure"
+      ],
+      "gate": "g-core-contract"
     },
     {
       "id": "UTIL-SH02",
@@ -418,9 +642,18 @@
       "specification": "05-packaging.md",
       "title": "Standalone editions",
       "scenario": "Open all three HTML utilities offline, then embed ESM entries.",
-      "expected": "No backend/CDN required; local input works; complete edition contains all151 profiles.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "expected": "No backend/CDN required; local input works; complete edition contains every profile.",
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-shared.browser.mjs::SH02: all three utilities of both editions open a local file from disk with no network",
+        "project/tests/sbn/browser/standalone.browser.mjs::offline viewer shell opens all native examples with read-only source and real Blob workers",
+        "project/tests/sbn/browser/standalone.browser.mjs::offline designer shell synchronizes visual edits and source edits in both directions",
+        "project/tests/sbn/browser/standalone.browser.mjs::offline verifier shell produces real checked records and downloadable evidence for every example",
+        "project/tests/sbn/browser/ux-shell.browser.mjs::file drops and New confirm dirty replacement; keeping edits preserves the document",
+        "project/tests/sbn/browser/requirements-shared.browser.mjs::SH02: each utility of the complete edition holds every adopted profile with its rules, and the viewer and designer with its drawing",
+        "project/tests/sbn/browser/requirements-shared.browser.mjs::SH02: the ES module entries of both editions work inside another page"
+      ],
+      "gate": "g-offline-distribution"
     },
     {
       "id": "UTIL-SH03",
@@ -429,8 +662,18 @@
       "title": "Worker equivalence",
       "scenario": "Run same request in worker and fallback, then kill worker mid-job.",
       "expected": "Equivalent semantics; recovery from committed snapshot; stale work discarded.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/execution/worker.test.mjs::real worker and cooperative decode return identical normalized data, fingerprints and diagnostics",
+        "project/tests/sbn/execution/worker.test.mjs::browser verifier preserves headless source reports for valid and malformed sources",
+        "project/tests/sbn/execution/worker.test.mjs::worker denial falls back to the same compute implementation without fetching code",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::SH03: when a worker fails in the middle of a job the same answer comes from the fallback and the open document is kept",
+        "project/tests/sbn/browser/requirements-shared.browser.mjs::SH03: a browser worker that fails in the middle of a job is replaced by the fallback with the same result",
+        "project/tests/sbn/execution/worker.test.mjs::full echoed metadata fences stale results and disposal settles pending requests",
+        "project/tests/sbn/runtime/provider.test.mjs::a newer open supersedes worker decode without stale diagnostics replacing current state"
+      ],
+      "gate": "g-offline-distribution",
+      "gap": "If a worker is ended without an error event while it has a job, the job never answers unless the caller set a time budget."
     },
     {
       "id": "UTIL-SH04",
@@ -439,8 +682,15 @@
       "title": "Source/model ownership",
       "scenario": "Commit prepared command and source edit against changing revision.",
       "expected": "Atomic coherent source/model; explicit incomplete buffer, no competing authoritative stores.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::SH04: a prepared command and a source edit made against an older revision are both refused whole",
+        "project/tests/sbn/runtime/commands.test.mjs::revoked authority and stale prepared revisions cannot commit or change history",
+        "project/tests/sbn/runtime/provider.test.mjs::mixed source/data changes commit once and invalid data leaves both source and model unchanged",
+        "project/tests/sbn/runtime/provider.test.mjs::failed prepared-model check is atomic and preserves original source bytes",
+        "project/tests/sbn/runtime/provider.test.mjs::live data preserves an invalid editing buffer without claiming its source revision is valid"
+      ],
+      "gate": "g-core-contract"
     },
     {
       "id": "UTIL-SH05",
@@ -449,8 +699,14 @@
       "title": "Font/style metrics",
       "scenario": "Change CSS font under explicit file settings and delay font readiness.",
       "expected": "Precedence retained; matching geometry remeasured; no silent mismatch.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::SH05: a stylesheet font changes measured sizes, an explicit file font wins, and a late font is measured again",
+        "project/tests/sbn/verification/verification.test.mjs::file CSS standard precedence preserves invalid explicit values",
+        "project/tests/sbn/browser/fonts.test.mjs::loaded resources notify detached font consumers after registration; failures do not"
+      ],
+      "gate": "g-viewer",
+      "gap": "A missing font is silently replaced by another: no diagnostic on screen and no warning in the export."
     },
     {
       "id": "UTIL-SH06",
@@ -459,8 +715,14 @@
       "title": "Restricted document content",
       "scenario": "Load Markdown/URLs/SVG containing executable payloads.",
       "expected": "Render as permitted data or diagnose; no executable document import/network fetch.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::SH06: scripts, unsafe links and remote addresses in a document stay text or are refused",
+        "project/tests/sbn/browser/svg-assets.browser.mjs::safe inline paint survives while executable styles and external references are discarded",
+        "project/tests/sbn/browser/utilities.browser.mjs::untrusted content stays text and separate instances survive another instance disposal",
+        "project/tests/sbn/browser/presentation.test.mjs::Markdown remains bounded text, with safe links and paragraphs"
+      ],
+      "gate": "g-viewer"
     },
     {
       "id": "UTIL-SH07",
@@ -469,8 +731,15 @@
       "title": "Resource provider",
       "scenario": "Resolve includes/assets from selected map; omit one; disconnect passive provider.",
       "expected": "File identity retained; missing/stale state explicit; no implicit disk/network access.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::SH07: includes and pictures come only from the supplied files, and what is missing is named",
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW01: selected entry, include and picture files open from the page on disk without any other read",
+        "project/tests/sbn/browser/complete.browser.mjs::viewer loads declared geography only through the supplied local asset provider",
+        "project/tests/sbn/browser/symbol-assets.browser.mjs::declared intrinsic size controls deterministic layout and missing image blocks complete export"
+      ],
+      "gate": "g-viewer",
+      "gap": "A provider that disconnects cannot be reported to the viewer, so its last data keeps looking current."
     },
     {
       "id": "UTIL-SH08",
@@ -479,8 +748,14 @@
       "title": "Output capability",
       "scenario": "Capture content/viewport with draft/stale/missing asset policies.",
       "expected": "Correct revision/fidelity manifest; no format substitution or accidental publication.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::SH08: captures of old content or with a missing picture are refused or labelled, as asked",
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::VW10: a capture holds the whole document while the screen shows a corner, and a missing format is refused",
+        "project/tests/sbn/browser/symbol-assets.browser.mjs::declared intrinsic size controls deterministic layout and missing image blocks complete export"
+      ],
+      "gate": "g-multiview",
+      "gap": "A capture has no policy or label for draft content, and its manifest says nothing about the limits of the format."
     },
     {
       "id": "UTIL-SH09",
@@ -489,8 +764,10 @@
       "title": "Performance",
       "scenario": "Execute W1–W8 under pinned measurement protocol.",
       "expected": "Publish timings/size/operation counts and failures against declared targets.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "not proven",
+      "product_evidence": [],
+      "gate": "g-size-performance",
+      "gap": "Its tests have not been read against this requirement yet."
     },
     {
       "id": "UTIL-SH10",
@@ -499,8 +776,11 @@
       "title": "Disposal isolation",
       "scenario": "Destroy mixed viewer/designer/verifier instances in varying order.",
       "expected": "No global leaks; shared leases honored; final runtime releases workers and resources.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-shared.browser.mjs::SH10: viewers, a designer and verifiers destroyed in any order leave nothing behind, and a shared runtime keeps serving the rest"
+      ],
+      "gate": "g-offline-distribution"
     },
     {
       "id": "UTIL-SH11",
@@ -509,8 +789,13 @@
       "title": "Edition boundary",
       "scenario": "Consume server-supplied revisions without installing collaboration code.",
       "expected": "Passive viewing works; interactive collaboration/managed services optional closed providers.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::SH11: a viewer follows revisions that a host supplies, with no collaboration part installed",
+        "project/tests/sbn/browser/requirements-viewer.browser.mjs::SH11: the viewer pages contain no network or collaboration client",
+        "project/tests/sbn/runtime/provider.test.mjs::provider replacement uses direct data columns/rows; keyed rows preserve order and validate keys"
+      ],
+      "gate": "g-multiview"
     },
     {
       "id": "UTIL-SH12",
@@ -518,9 +803,86 @@
       "specification": "05-packaging.md",
       "title": "Requirement trace",
       "scenario": "Ship every retained route with tests for render/rules/defaults/edit roundtrip.",
-      "expected": "151 exact profile routes covered; specification route alone is not product evidence.",
-      "implementation_state": "not-implemented",
-      "product_evidence": []
+      "expected": "Every exact profile route covered; specification route alone is not product evidence.",
+      "implementation_state": "not proven",
+      "product_evidence": [],
+      "gate": "g-profiles",
+      "gap": "Its tests have not been read against this requirement yet."
+    },
+    {
+      "id": "UTIL-SH13",
+      "owner": "shared",
+      "specification": "08-implementation-sequence.md",
+      "title": "Sparse source round trip",
+      "scenario": "Decode sparse sources, edit one value, write and read again.",
+      "expected": "Comments, quotes, omissions and untouched text stay as they were; defaults are not written into the file.",
+      "implementation_state": "partly proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::SH13: changing one value in a sparse file changes only that value in the text",
+        "project/tests/sbn/runtime/commands.test.mjs::commands preserve BOM, CRLF, comments and untouched files and reject unknown source patches",
+        "project/tests/sbn/language/language.test.mjs::nested property edits preserve sibling values and unrelated exact source",
+        "project/tests/sbn/language/language.test.mjs::minimal ERD keeps omissions and generates resolved members and relationships"
+      ],
+      "gate": "g-core-contract",
+      "gap": "Changing an existing property value deletes the blank lines that follow it."
+    },
+    {
+      "id": "UTIL-SH14",
+      "owner": "shared",
+      "specification": "08-implementation-sequence.md",
+      "title": "Value precedence",
+      "scenario": "Set one property in the file, in scoped CSS and by standard default, in turn.",
+      "expected": "File overrides CSS, CSS overrides the standard; no value leaks between methods.",
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::SH14: the file wins over CSS and CSS over the standard, and a rule for one method does not reach another",
+        "project/tests/sbn/verification/verification.test.mjs::file CSS standard precedence preserves invalid explicit values"
+      ],
+      "gate": "g-core-contract"
+    },
+    {
+      "id": "UTIL-SH15",
+      "owner": "shared",
+      "specification": "08-implementation-sequence.md",
+      "title": "Include identity",
+      "scenario": "Include files that hold equal names and include each other.",
+      "expected": "Each item keeps the identity of its own file; finite cycles resolve.",
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::SH15: files that include each other keep their own item under one name",
+        "project/tests/sbn/language/language.test.mjs::include closure supports cycles and file-qualified duplicate names without parsing CSS",
+        "project/tests/sbn/verification/verification.test.mjs::file-qualified duplicate names work through cyclic includes"
+      ],
+      "gate": "g-core-contract"
+    },
+    {
+      "id": "UTIL-SH16",
+      "owner": "shared",
+      "specification": "08-implementation-sequence.md",
+      "title": "Schema agreement",
+      "scenario": "Compare the declarations, the schema and the decoded model of the adopted examples.",
+      "expected": "One contract: declarations are exact copies, and every example decodes to a model the schema accepts.",
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/contracts.test.mjs::maintained new-language ABI exactly matches the adopted contracts",
+        "project/tests/sbn/contracts.test.mjs::sync is deterministic and check mode exposes drift without rewriting it",
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::SH16: every adopted example decodes to a model that the adopted schema file and the product both accept",
+        "project/tests/sbn/language/language.test.mjs::all adopted consolidated examples decode without unsupported syntax"
+      ],
+      "gate": "g-core-contract"
+    },
+    {
+      "id": "UTIL-SH17",
+      "owner": "shared",
+      "specification": "08-implementation-sequence.md",
+      "title": "Malformed text",
+      "scenario": "Read broken, incomplete and unknown source text.",
+      "expected": "A diagnostic with its place for each fault; the text is kept and a later correction is read normally.",
+      "implementation_state": "proven",
+      "product_evidence": [
+        "project/tests/sbn/verification/requirements-verifier.test.mjs::SH17: each fault in broken text has its own place, the text is kept and a correction is read normally"
+      ],
+      "gate": "g-core-contract"
     }
   ]
 }

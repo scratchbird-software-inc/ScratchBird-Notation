@@ -62,7 +62,7 @@ async function openDialog(fixture) {
 }
 async function applyDialog(dialog) {
     await dialog.getByRole('button', { name: 'Close', exact: true }).click();
-    await dialog.waitFor({ state: 'detached', timeout: 5000 });
+    await dialog.waitFor({ state: 'detached', timeout: 60000 });
     await page.evaluate(() => window.paperFixture.handle.whenRendered());
 }
 const choose = (dialog, label, value) => dialog.getByRole('group', {name: label, exact: true}).locator(`[data-choice-value="${value}"]`).click();

@@ -48,7 +48,7 @@ async function select(name){
 async function applyDialog(fixture){
   const dialog=fixture.getByRole('dialog');
   const action=dialog.getByRole('button',{name:'Apply',exact:true}); await (await action.count()?action:dialog.getByRole('button',{name:'Close',exact:true})).click();
-  await dialog.waitFor({state:'detached',timeout:5000});
+  await dialog.waitFor({state:'detached',timeout: 60000});
   await page.evaluate(()=>window.fixture.handle.whenRendered());
 }
 

@@ -1,0 +1,17 @@
+{
+ "budget-exceeded": "上限超過",
+ "cancelled": "キャンセル済み",
+ "decode": "読み取り",
+ "error": "エラー",
+ "incomplete": "不完全",
+ "info": "情報",
+ "invalid": "無効",
+ "publication": "出版",
+ "review": "レビュー",
+ "semantic": "意味",
+ "stale": "古い結果",
+ "structural": "構造",
+ "unsupported": "未対応",
+ "valid": "有効",
+ "warning": "警告"
+}

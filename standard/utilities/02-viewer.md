@@ -8,7 +8,7 @@ The viewer depends on language/model/defaults, the verifier facade, presentation
 
 ## Lifecycle
 
-`createViewer(element, options)` mounts an empty shell and returns a disposable controller. `open(input)` accepts selected source files or a revisioned snapshot, resolves the entry-file workarea and includes, loads installed required packs, verifies the applicable scope, then progressively displays usable content. `ready` means the visible initial scene and its coverage state have been presented, not that every off-screen view has been laid out.
+`createViewer(element, options)` mounts an empty shell and returns a disposable controller. `open(input)` accepts selected source files or a revisioned snapshot, resolves the entry-file workarea and includes, loads installed required packs, checks the structure of the applicable scope, then progressively displays usable content. `ready` means the visible initial scene and its coverage state have been presented, not that every off-screen view has been laid out.
 
 The viewer exposes `setViewport`, `navigate`, `inspect`, `setPreview`, `capture`, `subscribe` and `destroy`. It exposes no mutation, status-setting, draft-conversion or relationship-editing method. Incoming updates enter the shared runtime's data/source provider API; they are not designer commands and never require the viewer to impersonate an editing user.
 
@@ -34,9 +34,9 @@ A pointer gesture updates only session navigation/selection. Pointer capture is 
 
 ## Verification behavior
 
-Opening and receiving a source revision invokes the verifier for structural/profile checks needed to display that scope. Drafts with incomplete semantic information remain displayable. Syntax failure, unsafe references or missing capabilities yield precise diagnostics while preserving inspectable source and unaffected views.
+Opening a file and receiving a source revision run one structural check, so a broken file is never drawn as sound. The viewer does not check again when it redraws and shows no verification result of its own: full verification runs while a designer is attached, or when the host asks the verifier. (Corrected 2027-01-02: this said that opening invokes the verifier for the structural and profile checks, which is not the approved behavior.) Drafts with incomplete semantic information remain displayable. Syntax failure, unsafe references or missing capabilities yield precise diagnostics while preserving inspectable source and unaffected views.
 
-The viewer can request complete review/publication checks, but cannot change status or record acceptance. Verification reports identify input revision, purpose, scope, coverage and the rules actually checked. Partial/paged/unavailable data never receives a full valid badge. Previously accepted content whose evidence is stale retains its stored Accepted state with the stale evidence indicator.
+The host can request complete review/publication checks from the verifier. The viewer cannot change status or record acceptance. Verification reports identify input revision, purpose, scope, coverage and the rules actually checked. Partial/paged/unavailable data never receives a full valid badge. Previously accepted content whose evidence is stale retains its stored Accepted state with the stale evidence indicator.
 
 An explicitly unsupported profile is preserved and named in the view frame. A host can install its matching trusted pack and retry without reopening or rewriting the document. Never render a foreign profile as native SBN merely because their core element anchors overlap.
 

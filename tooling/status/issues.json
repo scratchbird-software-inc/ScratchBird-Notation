@@ -167,7 +167,7 @@
   },
   {
    "id": "npm-not-packed",
-   "title": "The packages have not been packed or given a release version",
+   "title": "The packages have not been installed from their packed files",
    "kind": "gap",
    "items": [
     "pkg-bundles",
@@ -176,7 +176,7 @@
    "opened": "2027-01-01",
    "state": "open",
    "source": "project/sbn/packages",
-   "note": "All are private at version 0.0.0."
+   "note": "They have a release version and pack with their licences, in a test. They are still private, and they import each other by folder path, so one does not install by itself."
   },
   {
    "id": "old-name-scan",
@@ -186,9 +186,13 @@
     "q-old-names"
    ],
    "opened": "2027-01-01",
-   "state": "open",
+   "state": "closed",
    "source": "tooling/status/gates.json",
-   "note": "The gate exists and nothing runs it."
+   "note": "The gate exists and nothing runs it.",
+   "closed": {
+    "on": "2027-01-02",
+    "how": "tooling/status/old-names.mjs reads every file of the repository and the website, and the wiki test reads every page of the wiki; nothing was found"
+   }
   },
   {
    "id": "github-2",
@@ -222,15 +226,15 @@
   },
   {
    "id": "check-outcome-english",
-   "title": "Some words the program puts into its messages are in English in every language: the result of a check (valid, invalid, incomplete and so on) and the kind of diagram the converter found",
-   "kind": "defect",
+   "title": "The converter names the kind of diagram it found with the English word of the other format",
+   "kind": "limit",
    "items": [
     "doc-translations"
    ],
    "opened": "2027-01-01",
    "state": "open",
    "source": "Found while the translations were made again, 2027-01-01.",
-   "note": "The program puts its own English word into the translated message. Each of these words needs a text of its own that can be translated."
+   "note": "It shows the word the file itself uses, such as gantt or sequenceDiagram, inside a translated message. The results of a check, its levels and the kinds of message, which had the same fault, are translated since 2027-01-02."
   },
   {
    "id": "export-fonts-vary",
@@ -298,6 +302,301 @@
     "on": "2027-01-01",
     "how": "Counts are written from the lists that own them, and the check refuses an old or a hand-typed one"
    }
+  },
+  {
+   "id": "reconnect-breaks-file",
+   "title": "Reconnecting a connection can write a file that does not open again",
+   "kind": "defect",
+   "items": [
+    "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-DS07. The endpoints setting writes generated ids under the unchanged connect line. After another element is added above, the saved text fails with reference.unresolved. There is also no connection tool for reconnecting, or for joining fields."
+  },
+  {
+   "id": "drawer-overwrites-change",
+   "title": "The source drawer inside a page silently overwrites a change made by another program",
+   "kind": "defect",
+   "items": [
+    "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-DS10. Text typed in the embedded source drawer replaces the whole file although it knows the file changed meanwhile. The standalone page refuses this correctly."
+  },
+  {
+   "id": "stale-mark-erased",
+   "title": "One refused update can erase the mark that an accepted view needs a new check",
+   "kind": "defect",
+   "items": [
+    "tool-viewer",
+    "std-multiview"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-VW07. The list of messages is replaced when an update is refused, and the mark is kept only in that list. The drawn item itself is never marked either."
+  },
+  {
+   "id": "blank-lines-lost",
+   "title": "Changing a property deletes the blank lines after it",
+   "kind": "defect",
+   "items": [
+    "std-language",
+    "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-SH13. No content is lost, only the blank lines that separate the parts of a file."
+  },
+  {
+   "id": "worker-ends-silently",
+   "title": "A worker that ends without an error in the middle of a job is never noticed",
+   "kind": "defect",
+   "items": [
+    "feat-workers",
+    "pkg-offline"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-SH03. The page keeps waiting. A worker that fails with an error is replaced correctly, by work in the page, and no second worker is started."
+  },
+  {
+   "id": "rename-loses-text",
+   "title": "The name box loses or cuts short what was typed",
+   "kind": "defect",
+   "items": [
+    "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-DS10. An update while a name is typed closes the box and drops the text. Enter that only ends an input-method composition, as in Japanese, saves the unfinished name."
+  },
+  {
+   "id": "half-word-saved",
+   "title": "A half-composed word is saved, and can stay in the text",
+   "kind": "defect",
+   "items": [
+    "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "A browser test that failed on a slower computer, 2027-01-02.",
+   "note": "UTIL-DS10. The draft editor and the source pane save while the writer types, and do not wait for an input method to finish, as in Japanese. A pause of 0.3 seconds in the middle of a word writes the unfinished word into the source. Finishing the word corrects it. When another change arrives first, the unfinished word stays: in the source pane it then stands in front of the finished word."
+  },
+  {
+   "id": "unsaved-mark-cleared",
+   "title": "Asking for a download clears the unsaved mark when browser storage has failed",
+   "kind": "defect",
+   "items": [
+    "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-DS13. The browser cannot confirm that the download was kept, and the warning on closing the page depends on that mark."
+  },
+  {
+   "id": "broken-source-not-stale",
+   "title": "The diagram is not marked as out of date while the typed source is broken",
+   "kind": "defect",
+   "items": [
+    "tool-designer",
+    "tool-viewer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-DS09. The error is shown beside the source, but the drawing looks current and a capture that refuses stale content succeeds."
+  },
+  {
+   "id": "convert-drops-table",
+   "title": "Converting a field list discards a custom table the element already has",
+   "kind": "defect",
+   "items": [
+    "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "Found beside UTIL-DS04, whose scenario does not include this case. The rows are lost without a message."
+  },
+  {
+   "id": "font-fallback-silent",
+   "title": "A font that never arrives is replaced without a message",
+   "kind": "defect",
+   "items": [
+    "tool-viewer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-SH05. Neither the screen nor an export says that another font was used."
+  },
+  {
+   "id": "animation-after-close",
+   "title": "Closing a viewer while an animation plays leaves its timer running",
+   "kind": "defect",
+   "items": [
+    "tool-viewer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-VW12. The step still advanced after the viewer was destroyed."
+  },
+  {
+   "id": "focus-lost",
+   "title": "The keyboard focus is lost when the document changes or an item leaves the screen",
+   "kind": "defect",
+   "items": [
+    "tool-viewer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-VW05 and UTIL-VW09. It falls back to the page. Going to the focused item also goes to the first appearance of it and not to the selected one."
+  },
+  {
+   "id": "keyed-updates-overlap",
+   "title": "Keyed data updates sent without waiting for each other are all refused",
+   "kind": "limit",
+   "items": [
+    "std-multiview"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-VW06. The refusal is explicit, so nothing is lost silently, but the host must send them again. The specification wants them combined or applied in order."
+  },
+  {
+   "id": "verifier-partial-results",
+   "title": "A check that is stopped loses the results of the rules that had finished",
+   "kind": "defect",
+   "items": [
+    "tool-verifier"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-VF11. The report holds only the reason for stopping."
+  },
+  {
+   "id": "verifier-report-gaps",
+   "title": "Three answers of the verifier do not say all that the standard asks",
+   "kind": "gap",
+   "items": [
+    "tool-verifier"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-VF02: a snapshot without its decode findings can answer differently from its sources. UTIL-VF10: nothing says that an offline check cannot prove who accepted. UTIL-VF12: a profile version that does not exist is invalid, and is not listed as missing. Also, a missing include inside an included file is reported on the entry file."
+  },
+  {
+   "id": "viewer-host-gaps",
+   "title": "A host cannot report a lost connection, and a capture says too little about itself",
+   "kind": "gap",
+   "items": [
+    "tool-viewer",
+    "std-multiview"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-SH07: old data keeps looking current when its provider has gone. UTIL-SH08 and UTIL-VW10: a capture has no policy for drafts, and its manifest names neither the limits of the format nor the profile packs."
+  },
+  {
+   "id": "many-views-slow",
+   "title": "The largest workload is slow to open and its navigation is not proven",
+   "kind": "gap",
+   "items": [
+    "tool-viewer",
+    "q-size-speed"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-VW02. One run with 100 views of 50 definitions took 102 seconds on a busy computer; that is an indication and not a measurement. Navigation is proven with 100 small views."
+  },
+  {
+   "id": "standard-wording-open",
+   "title": "Four places where the standard and the tools differ wait for a decision",
+   "kind": "gap",
+   "items": [
+    "tool-designer",
+    "tool-viewer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requirements of the standard read against the tools and their tests, 2027-01-02",
+   "note": "UTIL-DS02: a new element has its corner, not its centre, in the middle of the view. UTIL-DS04: shared indentation of a draft is dropped. UTIL-DS11: only the host is told when old undo steps are dropped. UTIL-VW11: the viewer leaves shared sbn styles in the page head. Either the tool or the text must change. UTIL-DS03 is different: the designer has no control for the reference name of an element."
+  },
+  {
+   "id": "reference-message-empty",
+   "title": "The message about an unresolved reference can name nothing",
+   "kind": "defect",
+   "items": [
+    "std-language"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requested by an AI that documents a software project with SBN; releases chosen by the owner, 2027-01-02.",
+   "note": "For 1.0.0. When the reference has no name, as when a child view of panels.composed@1 has no id, the message ends after the colon."
+  },
+  {
+   "id": "reserved-fields-warning",
+   "title": "Two packet fields with the same name cause a warning",
+   "kind": "defect",
+   "items": [
+    "std-profiles"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Requested by an AI that documents a software project with SBN; releases chosen by the owner, 2027-01-02.",
+   "note": "For 1.0.0. Layouts often have several reserved fields, and each needs an invented name today."
+  },
+  {
+   "id": "redo-add-element",
+   "title": "Add element, pressed right after Redo, can open the type chooser",
+   "kind": "defect",
+   "items": [
+    "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "An unstable browser test, traced during the full test run of 2027-01-02.",
+   "note": "When Redo brings back a view and Add element is pressed before the view is drawn again, the designer finds no view and asks for a diagram type instead of opening the palette."
+  },
+  {
+   "id": "language-gives-up",
+   "title": "A page stays in English when its language file takes more than 15 seconds",
+   "kind": "defect",
+   "items": [
+    "feat-website"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "A website test that sometimes failed, traced during the full test run of 2027-01-02.",
+   "note": "The loader (tooling/workspace/sbn-languages.mjs) stops waiting after 15 seconds. The page is then shown in English for good, even when the file arrives a moment later. This can happen on a slow connection or a very busy computer. Proven by delaying the file: after 10 seconds the page is translated, after 18 seconds it is not. The tools use the same loader."
+  },
+  {
+   "id": "gallery-loads-all",
+   "title": "The gallery page loads all its pictures at once",
+   "kind": "defect",
+   "items": [
+    "feat-website"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "Measured while tracing slow website tests, 2027-01-02.",
+   "note": "264 of its 265 pictures are marked to load only when needed, and all were loaded when the page opened. It took 4 to 9 seconds to open on a busy computer. The cause is not known yet."
   }
  ]
 }

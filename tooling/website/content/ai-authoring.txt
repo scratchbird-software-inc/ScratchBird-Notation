@@ -34,6 +34,7 @@ data NAME [from SOURCE]
 source NAME as host|file|calculation
 asset NAME as resource from "PATH"
 template NAME as ROLE
+selection NAME
 notes NAME : TITLE
     Literal Markdown content.
 
@@ -42,6 +43,26 @@ A diagram view is dynamic by default. For a fixed dashboard add with / surface.p
 
 An element declared in a view also creates its appearance. At file level it is unplaced. use creates an appearance; with below use changes only that appearance. Name appearances when a definition occurs more than once in a view; connect to the intended appearance name. Connectors need existing endpoint appearances in the view. at selects an existing field/port/member, not a new element. Binary roles remain binary; relation/endpoint syntax does not make them n-ary. A named relation may be shared at file level and placed with use. On a relation declared within a view, with / label.visible true|false, label.mode text|numbers and legend.include true|false change its local appearance; these also work below use. Omission inherits view/profile behaviour. Label visibility and legend inclusion are independent; numbers remain stable when a legend row is excluded. legend.placement none or chrome.legend off on the view hides its key. Internal mind-map relations always suppress labels/numbers/legend entries.
 Name-only entities are valid conceptual designs. element as entity creates an unnamed draft entity; it does not declare a name equal to <table>. Never invent fields merely to satisfy a picture.
+
+SELECTION RULES
+A view can pick its items by a rule instead of listing them. A file-level selection is a rule that several views share; a view may hold the same fields itself, but not both. roles lists element types. filters tests an item's own properties: op eq compares one value, op in a list. from and via go together and follow connectors for depth steps (0 to 8). include adds items and exclude removes them, in the view only.
+selection Orders
+    with
+        roles
+            item entity
+        filters
+            item
+                key description
+                op eq
+                value order
+element Invoice as entity
+    with
+        description order
+view Shared as sbn@1
+    with
+        selection
+            rule Orders
+End of the selection example.
 
 PROPERTIES AND DEFAULTS
 Use with below the owning declaration, followed by property lines. No file-level with.

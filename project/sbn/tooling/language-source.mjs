@@ -27,7 +27,7 @@ export async function sourceCatalogues() {
     }
     // The website's and the converter page's texts are written by hand (their pages are generated from them), not by code; the page text
     // (content) is collected from the generated pages by tooling/website/build-content.py.
-    for (const group of ['website', 'converter', 'content']) if (existsSync(join(directory, group + '.json'))) result[group] = JSON.parse(readFileSync(join(directory, group + '.json'), 'utf8'));
+    for (const group of ['website', 'converter', 'content', 'words']) if (existsSync(join(directory, group + '.json'))) result[group] = JSON.parse(readFileSync(join(directory, group + '.json'), 'utf8'));
     return result;
 }
 const text = value => JSON.stringify(value, null, 1) + '\n';

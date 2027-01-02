@@ -1,0 +1,17 @@
+{
+ "budget-exceeded": "превышен предел",
+ "cancelled": "отменено",
+ "decode": "чтение",
+ "error": "ошибка",
+ "incomplete": "неполно",
+ "info": "сведения",
+ "invalid": "неверно",
+ "publication": "публикация",
+ "review": "рассмотрение",
+ "semantic": "смысл",
+ "stale": "устарело",
+ "structural": "структура",
+ "unsupported": "не поддерживается",
+ "valid": "верно",
+ "warning": "предупреждение"
+}

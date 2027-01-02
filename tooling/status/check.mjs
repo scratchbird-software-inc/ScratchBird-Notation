@@ -8,7 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build as buildProfiles, schemaProfiles, groups as galleryGroups } from './profiles.mjs';
 import { galleryProblems } from './gallery.mjs';
-import { accountable, coveredBy, isTest, repositoryFiles, summarise } from './figures.mjs';
+import { accountable, coveredBy, isTest, loadRequirements, repositoryFiles, summarise } from './figures.mjs';
 
 export { summarise };
 
@@ -60,6 +60,19 @@ export function validate(register = loadRegister(), { root = ROOT } = {}) {
         for (const file of gate.proof ?? []) if (!isTest(file) || !existsSync(join(root, file))) bad(where, `its proof ${file} is not a test in the repository`);
         scan(where, gate);
     }
+    // The requirements of the standard: each belongs to one gate, and "proven" names the tests that prove it.
+    for (const r of loadRequirements(root)) {
+        const where = `requirement ${r.id}`;
+        if (!gateIds.has(r.gate)) bad(where, `belongs to the gate ${r.gate}, which does not exist`);
+        if (!['proven', 'partly proven', 'not proven'].includes(r.implementation_state)) bad(where, `has the unknown state ${r.implementation_state}`);
+        if (r.implementation_state === 'proven' ? !r.product_evidence.length || r.gap : !r.gap) bad(where, 'is proven and names its tests, or says what is still missing');
+        for (const e of r.product_evidence) {
+            const [file, name] = e.split('::');
+            if (!isTest(file) || !name || !existsSync(join(root, file)) || !readFileSync(join(root, file), 'utf8').includes(name)) bad(where, `the test ${e} does not exist`);
+        }
+        scan(where, r);
+    }
+    for (const gate of gates) if (gate.proof && loadRequirements(root).some(r => r.gate === gate.id)) bad(`gate ${gate.id}`, 'has requirements in the standard, so its proof is theirs and not a list of its own');
     for (const area of areas) for (const item of area.items) {
         const where = `${area.id}/${item.id}`;
         if (itemIds.has(item.id)) bad(where, 'duplicate id'); itemIds.add(item.id);
