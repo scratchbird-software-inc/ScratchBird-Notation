@@ -86,7 +86,7 @@ test('switching language is live, is remembered, and the saved choice wins over 
     await view.click();
     await page.getByRole('menuitem', {name: pseudo('Language'), exact: true}).click();
     await page.getByRole('menuitemradio', {name: 'English'}).click();
-    await page.waitForFunction(() => !document.body.innerText.includes('⟦'), null, {timeout: 15000}).catch(() => undefined); // relabelling is immediate; this only tolerates a loaded machine
+    await page.waitForFunction(() => !document.body.innerText.includes('⟦'), null, {timeout: 60000}).catch(() => undefined); // relabelling is immediate; this only tolerates a loaded machine
     assert.equal(await page.evaluate(() => document.documentElement.lang + '/' + document.documentElement.dir), 'en/ltr');
     assert.ok(!(await page.evaluate(() => document.body.innerText)).includes('⟦'), 'all interface text is English again, without a reload');
     assert.equal(await page.evaluate(() => localStorage.getItem('sbn.language.v1')), 'en');
@@ -112,7 +112,7 @@ test('the verifier says the result, its level and the kind of each message in th
     await fresh();
     await open(tool('verify', 'fr'));
     const status = outcome => shell['shell.status.verification'].replace('{outcome}', words[outcome]);
-    await page.waitForFunction(text => document.querySelector('.app-status')?.textContent.includes(text), status('valid'), {timeout: 20000});
+    await page.waitForFunction(text => document.querySelector('.app-status')?.textContent.includes(text), status('valid'), {timeout: 60000});
     const level = page.getByLabel(shell['shell.level.label'], {exact: true});
     assert.deepEqual(await level.locator('option').allTextContents(), ['decode', 'structural', 'semantic', 'review', 'publication'].map(key => words[key]));
     assert.equal(await level.inputValue(), 'semantic', 'the value the verifier gets is not translated');

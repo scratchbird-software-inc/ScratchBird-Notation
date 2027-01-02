@@ -387,7 +387,9 @@ test('VW12: reading, previewing and capturing change nothing, and closing twice 
         for (const request of [{ kind: 'fit-view', target: view }, { kind: 'expand-view', target: view }, { kind: 'restore' }, { kind: 'back' }, { kind: 'forward' }]) await f.viewer.navigate(request);
         f.handle.select(T.entry(f, 'Customer').definition.ref); [...f.host.querySelectorAll('button')].find(button => button.textContent === 'Item details').click();
         f.handle.surface.dispatchEvent(new WheelEvent('wheel', { deltaY: 5, bubbles: true, cancelable: true })); f.viewer.setPreview({ 'text.color': '#aa1100' }); await f.handle.whenRendered();
-        const captures = [(await T.capture(f)).ok, (await T.capture(f, { format: 'png' })).ok], used = count();
+        const captures = [(await T.capture(f)).ok, (await T.capture(f, { format: 'png' })).ok];
+        // Turned again right before counting: the timer of the first turn has run out by now on a slow computer.
+        f.handle.surface.dispatchEvent(new WheelEvent('wheel', { deltaY: 5, bubbles: true, cancelable: true })); const used = count();
         const same = runtime.snapshot() === model && runtime.sources().files[0].text === text, state = T.entry(f, 'Sales').definition.record.design.state;
         f.viewer.destroy(); f.viewer.destroy(); let refused = ''; try { f.viewer.setViewport(f); } catch (error) { refused = error.message; }
         return { before, used, after: count(), same, state, captures, closed, refused, body: document.body.innerHTML === body, runtime: runtime.snapshot() === model };

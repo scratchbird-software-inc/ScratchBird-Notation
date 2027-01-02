@@ -555,12 +555,24 @@
    "title": "Add element, pressed right after Redo, can open the type chooser",
    "kind": "defect",
    "items": [
-   "tool-designer"
+    "tool-designer"
    ],
    "opened": "2027-01-02",
    "state": "open",
    "source": "An unstable browser test, traced during the full test run of 2027-01-02.",
    "note": "When Redo brings back a view and Add element is pressed before the view is drawn again, the designer finds no view and asks for a diagram type instead of opening the palette."
+  },
+  {
+   "id": "language-gives-up",
+   "title": "A page stays in English when its language file takes more than 15 seconds",
+   "kind": "defect",
+   "items": [
+    "feat-website"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "A website test that sometimes failed, traced during the full test run of 2027-01-02.",
+   "note": "The loader (tooling/workspace/sbn-languages.mjs) stops waiting after 15 seconds. The page is then shown in English for good, even when the file arrives a moment later. This can happen on a slow connection or a very busy computer. Proven by delaying the file: after 10 seconds the page is translated, after 18 seconds it is not. The tools use the same loader."
   }
  ]
 }

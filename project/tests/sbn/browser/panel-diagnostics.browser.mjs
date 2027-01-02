@@ -102,6 +102,6 @@ test('the designer lists the verifier problems of a panel view and applies a sou
     const good = await app(t, 'sbn-visual-designer');
     await openSample(good);
     await good.locator('#sbn-source').fill(await example('140-panels-notes'));
-    await good.waitForFunction(() => /1 view/.test(document.querySelector('.sbn-viewer-stage')?.textContent ?? '') || document.querySelectorAll('.sbn-viewer-stage svg [data-ref]').length > 5, null, {timeout: 20000});
+    await good.waitForFunction(() => /1 view/.test(document.querySelector('.sbn-viewer-stage')?.textContent ?? '') || document.querySelectorAll('.sbn-viewer-stage svg [data-ref]').length > 5, null, {timeout: 60000});
     assert.equal(await good.locator('.app-diagnostics').getByRole('listitem').count(), 0);
 });

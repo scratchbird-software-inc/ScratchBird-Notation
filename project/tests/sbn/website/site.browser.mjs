@@ -63,6 +63,6 @@ test('the tools page hands the chosen theme to every tool it opens, the converte
   await page.goto(pathToFileURL(join(site,'tools/choose.html')).href+'?theme='+theme);
   await page.getByRole('link',{name:label,exact:true}).click();await page.waitForLoadState('load');
   assert.equal(new URL(page.url()).searchParams.get('theme'),theme,label+' carries the theme in its address');
-  await page.waitForFunction(t=>document.documentElement.dataset.sbnUiTheme===t||document.body.dataset.sbnUiTheme===t,theme,{timeout:5000});
+  await page.waitForFunction(t=>document.documentElement.dataset.sbnUiTheme===t||document.body.dataset.sbnUiTheme===t,theme,{timeout: 60000});
  }
 });

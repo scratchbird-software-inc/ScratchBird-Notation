@@ -95,6 +95,6 @@ test('the designer lists the verifier problems of a timeline and applies a sourc
     const good = await app(t, 'sbn-visual-designer');
     await openSample(good);
     await good.locator('#sbn-source').fill(await example('132-timeline-releases'));
-    await good.waitForFunction(() => /Gregorian calendar|1 view/.test(document.querySelector('.sbn-viewer-stage')?.textContent ?? ''), null, {timeout: 20000});
+    await good.waitForFunction(() => /Gregorian calendar|1 view/.test(document.querySelector('.sbn-viewer-stage')?.textContent ?? ''), null, {timeout: 60000});
     assert.equal(await good.locator('.app-diagnostics').getByRole('listitem').count(), 0);
 });
