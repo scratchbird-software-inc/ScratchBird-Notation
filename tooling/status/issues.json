@@ -549,6 +549,18 @@
    "state": "open",
    "source": "Requested by an AI that documents a software project with SBN; releases chosen by the owner, 2027-01-02.",
    "note": "For 1.0.0. Layouts often have several reserved fields, and each needs an invented name today."
+  },
+  {
+   "id": "redo-add-element",
+   "title": "Add element, pressed right after Redo, can open the type chooser",
+   "kind": "defect",
+   "items": [
+   "tool-designer"
+   ],
+   "opened": "2027-01-02",
+   "state": "open",
+   "source": "An unstable browser test, traced during the full test run of 2027-01-02.",
+   "note": "When Redo brings back a view and Add element is pressed before the view is drawn again, the designer finds no view and asks for a diagram type instead of opening the palette."
   }
  ]
 }

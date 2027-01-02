@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, copyFileSync, readFileSync, rmSync, statSync, lstatSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { root, readJSON, environment, outputPath, files, packages, inside } from './context.mjs';
 
 import { verifySbnGraph } from './sbn-boundary.mjs';
@@ -96,7 +97,7 @@ function tests(scope,buildRoot=env.SBN_BUILD_ROOT) {
 }
 function suite(name) {
   const own=name==='website' ? p=>p.endsWith('.test.mjs')||p.endsWith('.browser.mjs') : p=>p.endsWith('.browser.mjs');
-  run(node,['--test',atOnce,...recorded(name),...files(join(root,`project/tests/sbn/${name}`),own)],{PLAYWRIGHT_BROWSERS_PATH:join(env.SBN_BUILD_WORKAREA,'browsers')});
+  run(node,['--import',pathToFileURL(join(root,'tooling/workspace/page-loading.mjs')).href,'--test',atOnce,...recorded(name),...files(join(root,`project/tests/sbn/${name}`),own)],{PLAYWRIGHT_BROWSERS_PATH:join(env.SBN_BUILD_WORKAREA,'browsers')});
 }
 
 switch(command) {

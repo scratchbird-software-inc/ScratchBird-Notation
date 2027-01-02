@@ -103,6 +103,8 @@ test('native chooser exposes four supported profiles and creates an immediately 
         await page.getByRole('button', {name: 'New document…', exact: true}).waitFor();
         assert.equal(await palette(page).count(), 0);
         await page.getByRole('button', {name: 'Redo', exact: true}).click();
+        // Before the view is drawn again, Add element opens the type chooser instead: issue redo-add-element in tooling/status/issues.json.
+        await page.locator('.sbn-viewer-stage [data-ref]').first().waitFor({state: 'attached'});
         await page.getByRole('button', {name: 'Add element', exact: true}).click();
         await palette(page).waitFor();
         const entity = palette(page).locator('button').filter({has: page.locator('.sbn-palette-id', {hasText: /^entity$/})});
